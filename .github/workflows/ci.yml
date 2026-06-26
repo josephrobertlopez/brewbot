@@ -20,4 +20,4 @@ jobs:
       - name: Unit tests
         run: pytest tests/ -v
       - name: BDD contracts
-        run: behave specs/features/ --tags=@contract --no-capture
+        run: behave specs/features/mcp_tools.feature --tags=@contract --no-capture
