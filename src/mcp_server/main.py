@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from . import mock_client
@@ -144,3 +145,84 @@ async def log_decision(req: LogDecisionRequest):
     )
     print(log_line)
     return LogDecisionResponse(logged=True)
+
+
+@app.get("/xapp/rma", response_class=HTMLResponse)
+async def xapp_rma(order_id: str = ""):
+    items_json = "[]"  # will be populated via xApp SDK context
+    return HTMLResponse(content="""<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DrinkForge Return Request</title>
+<style>
+  body { font-family: -apple-system, sans-serif; margin: 0; padding: 20px; background: #1a1a2e; color: #eee; }
+  h2 { color: #e94560; margin-bottom: 16px; }
+  .item { display: flex; align-items: center; padding: 12px; background: #16213e; border-radius: 8px; margin-bottom: 8px; cursor: pointer; border: 2px solid transparent; }
+  .item:hover, .item.selected { border-color: #e94560; }
+  .item input { margin-right: 12px; width: 18px; height: 18px; accent-color: #e94560; }
+  .item label { cursor: pointer; font-size: 15px; }
+  button { width: 100%; padding: 14px; background: #e94560; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 16px; }
+  button:hover { background: #c73652; }
+  button:disabled { background: #555; cursor: not-allowed; }
+</style>
+</head>
+<body>
+  <h2>Select item to return</h2>
+  <form id="rma-form"></form>
+  <button id="submit-btn" onclick="submitReturn()" disabled>Request Return</button>
+  <script>
+    var sdk = null;
+    var items = [];
+
+    function renderItems(itemList) {
+      var form = document.getElementById('rma-form');
+      form.innerHTML = '';
+      itemList.forEach(function(item, i) {
+        var div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = '<input type="radio" id="item_' + i + '" name="selected" value="' + item.name + '">' +
+          '<label for="item_' + i + '">' + item.name + ' ($' + item.price + ')</label>';
+        div.onclick = function() {
+          div.querySelector('input').checked = true;
+          document.querySelectorAll('.item').forEach(function(el) { el.classList.remove('selected'); });
+          div.classList.add('selected');
+          document.getElementById('submit-btn').disabled = false;
+        };
+        form.appendChild(div);
+      });
+    }
+
+    function submitReturn() {
+      var selected = document.querySelector('#rma-form input[name=selected]:checked');
+      if (!selected) return;
+      var result = { selected_product: selected.value };
+      if (sdk && sdk.submit) {
+        sdk.submit(result);
+      } else if (window.cognigyXAppSDK && window.cognigyXAppSDK.submit) {
+        window.cognigyXAppSDK.submit(result);
+      } else {
+        window.parent.postMessage({ type: 'xapp-result', data: result }, '*');
+      }
+    }
+
+    // Try Cognigy xApp SDK init
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.cognigyXAppSDK) {
+        window.cognigyXAppSDK.getAppConfig().then(function(config) {
+          items = (config && config.context && config.context.last_order && config.context.last_order.items) || [];
+          renderItems(items.length ? items : [{name: 'Item from your order', price: 0}]);
+        }).catch(function() {
+          renderItems([{name: 'Item from your order', price: 0}]);
+        });
+      } else {
+        // Fallback: parse from URL params
+        var params = new URLSearchParams(window.location.search);
+        try { items = JSON.parse(params.get('items') || '[]'); } catch(e) { items = []; }
+        renderItems(items.length ? items : [{name: 'Item from your order', price: 0}]);
+      }
+    });
+  </script>
+</body>
+</html>""")
