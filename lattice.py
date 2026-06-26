@@ -18,8 +18,10 @@ LATTICE = {
     # L3 — privileged nodes (require IDV)
     "order_node":       ["idv_node"],
     "rma_node":         ["order_node"],
-    # L4 — graph (top)
-    "graph":            ["idv_node", "faq_node", "order_node", "rma_node", "lang_switch", "workshop_finder"],
+    # L4 — xApp form (Cognigy-native; wraps rma_node with product-selection UI)
+    "xapp_node":        ["rma_node"],
+    # L5 — graph (top)
+    "graph":            ["idv_node", "faq_node", "order_node", "xapp_node", "lang_switch", "workshop_finder"],
 }
 
 CONSTRAINTS = {
@@ -33,7 +35,8 @@ CONSTRAINTS = {
     "workshop_finder":  {"allowed_imports": ["guardrail"]},
     "order_node":       {"allowed_imports": ["idv_node", "mcp_server"]},
     "rma_node":         {"allowed_imports": ["order_node", "mcp_server"]},
-    "graph":            {"allowed_imports": ["idv_node", "faq_node", "order_node", "rma_node", "lang_switch", "workshop_finder"]},
+    "xapp_node":        {"allowed_imports": ["rma_node", "mcp_server"]},
+    "graph":            {"allowed_imports": ["idv_node", "faq_node", "order_node", "xapp_node", "lang_switch", "workshop_finder"]},
 }
 
 STATUS_FILE_PATTERN = ".ldd/{node}.status"
