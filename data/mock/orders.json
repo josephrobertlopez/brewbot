@@ -4,32 +4,30 @@
     "customer_id": "cust-001",
     "status": "delivered",
     "items": [
-      {"product_id": "prod-001", "name": "DrinkForge Starter Kit", "qty": 1, "price": 89.99}
+      {"name": "3D-Printed Fermentation Kit", "price": 149.99},
+      {"name": "Auto-Siphon Kit", "price": 39.99}
     ],
-    "total": 89.99,
-    "shipped_date": "2026-06-20",
-    "tracking": "USPS9400111899223456789012"
+    "total": 189.98,
+    "customer": {"name": "Miguel", "age": 34, "duty_status": "civilian"}
   },
   {
     "order_id": "DF-1203",
     "customer_id": "cust-002",
-    "status": "in_transit",
+    "status": "shipped",
     "items": [
-      {"product_id": "prod-003", "name": "Fermentation Lid (PETG)", "qty": 2, "price": 14.99}
+      {"name": "Home Brew Starter Kit", "price": 49.99}
     ],
-    "total": 29.98,
-    "shipped_date": "2026-06-24",
-    "tracking": "UPS1Z999AA10123456784"
+    "total": 49.99,
+    "customer": {"name": "Alex", "age": 19, "duty_status": "civilian"}
   },
   {
     "order_id": "DF-3301",
     "customer_id": "cust-003",
-    "status": "processing",
+    "status": "pending",
     "items": [
-      {"product_id": "prod-002", "name": "Tap Assembly Kit", "qty": 1, "price": 34.99}
+      {"name": "Commercial Fermentation Chamber", "price": 599.99}
     ],
-    "total": 34.99,
-    "shipped_date": null,
-    "tracking": null
+    "total": 599.99,
+    "customer": {"name": "Torres", "age": 41, "duty_status": "active"}
   }
 ]
