@@ -3,27 +3,37 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 LATTICE = {
-    "mock_data":   [],
-    "mcp_server":  ["mock_data"],
-    "guardrail":   ["mcp_server"],
-    "idv_node":    ["guardrail"],
-    "faq_node":    ["guardrail"],
-    "order_node":  ["idv_node"],
-    "rma_node":    ["order_node"],
-    "lang_switch": ["guardrail"],
-    "graph":       ["idv_node", "faq_node", "order_node", "rma_node", "lang_switch"],
+    # L0 — data backends (no deps)
+    "mock_data":        [],
+    "airtable_client":  [],
+    # L1 — server layer
+    "mcp_server":       ["airtable_client"],
+    # L1 — guardrail (pure logic, depends on mcp_server for log_decision)
+    "guardrail":        ["mcp_server"],
+    # L2 — functional nodes
+    "idv_node":         ["guardrail"],
+    "faq_node":         ["guardrail"],
+    "lang_switch":      ["guardrail"],
+    "workshop_finder":  ["guardrail"],
+    # L3 — privileged nodes (require IDV)
+    "order_node":       ["idv_node"],
+    "rma_node":         ["order_node"],
+    # L4 — graph (top)
+    "graph":            ["idv_node", "faq_node", "order_node", "rma_node", "lang_switch", "workshop_finder"],
 }
 
 CONSTRAINTS = {
-    "mock_data":   {"allowed_imports": []},
-    "mcp_server":  {"allowed_imports": ["mock_data", "fastapi", "pydantic"]},
-    "guardrail":   {"allowed_imports": ["mcp_server"]},
-    "idv_node":    {"allowed_imports": ["guardrail", "mcp_server"]},
-    "faq_node":    {"allowed_imports": ["guardrail"]},
-    "order_node":  {"allowed_imports": ["idv_node", "mcp_server"]},
-    "rma_node":    {"allowed_imports": ["order_node", "mcp_server"]},
-    "lang_switch": {"allowed_imports": ["guardrail"]},
-    "graph":       {"allowed_imports": ["idv_node", "faq_node", "order_node", "rma_node", "lang_switch"]},
+    "mock_data":        {"allowed_imports": []},
+    "airtable_client":  {"allowed_imports": ["pyairtable", "httpx"]},
+    "mcp_server":       {"allowed_imports": ["airtable_client", "fastapi", "pydantic"]},
+    "guardrail":        {"allowed_imports": ["mcp_server"]},
+    "idv_node":         {"allowed_imports": ["guardrail", "mcp_server"]},
+    "faq_node":         {"allowed_imports": ["guardrail"]},
+    "lang_switch":      {"allowed_imports": ["guardrail"]},
+    "workshop_finder":  {"allowed_imports": ["guardrail"]},
+    "order_node":       {"allowed_imports": ["idv_node", "mcp_server"]},
+    "rma_node":         {"allowed_imports": ["order_node", "mcp_server"]},
+    "graph":            {"allowed_imports": ["idv_node", "faq_node", "order_node", "rma_node", "lang_switch", "workshop_finder"]},
 }
 
 STATUS_FILE_PATTERN = ".ldd/{node}.status"
