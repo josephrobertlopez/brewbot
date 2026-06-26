@@ -108,6 +108,15 @@ async def get_order(req: GetOrderRequest):
     return order
 
 
+@app.get("/tools/order/{order_id}")
+async def get_order_by_id(order_id: str):
+    """Bot-channel order lookup — no customer auth required (trusted internal channel)."""
+    order = mock_client.get_order(order_id.upper())
+    if not order:
+        raise HTTPException(status_code=404, detail=f"Order {order_id} not found")
+    return order
+
+
 @app.post("/tools/create_rma", response_model=CreateRMAResponse)
 async def create_rma(req: CreateRMARequest):
     order = mock_client.get_order(req.order_id)
