@@ -1,0 +1,14 @@
+[
+    {
+        "_id": "6a3dad12d27c82ba3cca9ba0",
+        "referenceId": "28b56aba-611e-4f11-8931-d7ffa09da5fb",
+        "name": "en-US",
+        "primary": true,
+        "nluLanguage": "en-US",
+        "projectReference": "6a3dad12d27c82ba3cca9b9e",
+        "createdAt": 1782426898,
+        "lastChanged": 1782426898,
+        "createdBy": "6a3dacaa3a4caaa92b5fe7e2",
+        "lastChangedBy": "6a3dacaa3a4caaa92b5fe7e2"
+    }
+]

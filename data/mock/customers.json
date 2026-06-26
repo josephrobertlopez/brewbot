@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cust-001",
+    "name": "Miguel Rodriguez",
+    "age": 34,
+    "email": "miguel@example.com",
+    "duty_status": "civilian",
+    "lang_pref": "es",
+    "verified": false
+  },
+  {
+    "id": "cust-002",
+    "name": "Alex Chen",
+    "age": 19,
+    "email": "alex@example.com",
+    "duty_status": "civilian",
+    "lang_pref": "en",
+    "verified": false
+  },
+  {
+    "id": "cust-003",
+    "name": "Sgt. Torres",
+    "age": 41,
+    "email": "torres@example.com",
+    "duty_status": "active",
+    "lang_pref": "en",
+    "verified": false
+  }
+]

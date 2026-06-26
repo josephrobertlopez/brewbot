@@ -1,0 +1,115 @@
+{
+    "_id": "6a3e8328d13ddc030fe4bbbf",
+    "relations": [
+        {
+            "node": "6a3e8328d13ddc030fe4bbc5",
+            "children": [],
+            "next": "7b675ac40c7c01361436595b",
+            "_id": "bdd14ea4f57845eff7d8578b"
+        },
+        {
+            "node": "7b675ac40c7c01361436595b",
+            "children": [],
+            "next": "afd5a05ed15fc532a591d0cf",
+            "_id": "5d896e0cc91f4ab4c43988f8"
+        },
+        {
+            "node": "afd5a05ed15fc532a591d0cf",
+            "children": [],
+            "next": "6a3e8328d13ddc030fe4bbd0",
+            "_id": "f64608535f13f4ae0ecf9c31"
+        },
+        {
+            "node": "6a3e8328d13ddc030fe4bbd0",
+            "children": [],
+            "next": null,
+            "_id": "920d0a85878c9c8efe452f6a"
+        }
+    ],
+    "nodes": [
+        {
+            "_id": "6a3e8328d13ddc030fe4bbc5",
+            "referenceId": "9b4d387d-99c2-4eb5-a176-3d1927e199a8",
+            "type": "start",
+            "label": "Start",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": true,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {}
+        },
+        {
+            "_id": "6a3e8328d13ddc030fe4bbd0",
+            "referenceId": "366f9ec2-7d4f-49ec-9c76-09ab4e0adfa6",
+            "type": "end",
+            "label": "End Node",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": false,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {}
+        },
+        {
+            "_id": "7b675ac40c7c01361436595b",
+            "referenceId": "92f34c20-41fe-446e-8f8e-88402a7b361c",
+            "type": "say",
+            "label": "BrewBot Greeting",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": false,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "say": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": "text",
+                            "content": "Hi! I'm BrewBot, DrinkForge's support assistant. Give me your order number (like DF-2847) to check status, ask about returns, or any product question!"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "_id": "afd5a05ed15fc532a591d0cf",
+            "referenceId": "a8425492-95d8-4ea4-88e6-da751c5be32b",
+            "type": "code",
+            "label": "BrewBot Logic (IDV \u2192 Order \u2192 RMA \u2192 FAQ)",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": false,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "script": "async function main() {\n    const text = (input.text || '').trim();\n    const MCP  = 'https://brewbot-production.up.railway.app';\n\n    // Detect order number like DF-2847\n    const orderMatch = text.match(/DF-\\d+/i);\n\n    if (orderMatch) {\n        const orderId = orderMatch[0].toUpperCase();\n        // Email lookup: for demo we try known test emails\n        const emails = [\n            'miguel@example.com',\n            'alex@example.com',\n            'torres@example.com'\n        ];\n\n        let idv = null;\n        for (const email of emails) {\n            const resp = await fetch(MCP + '/tools/verify_identity', {\n                method: 'POST',\n                headers: {'Content-Type': 'application/json'},\n                body: JSON.stringify({order_id: orderId, email})\n            });\n            const data = await resp.json();\n            if (data.verified) { idv = data; break; }\n        }\n\n        if (!idv) {\n            actions.output(\"I wasn't able to verify that order number. Please double-check it and try again.\");\n            return;\n        }\n\n        // Age gate\n        if (idv.age < 21) {\n            actions.output(\n                \"I can see your account, but our brewing equipment is for adults 21 and over. \" +\n                \"Check out our Milwaukee Makerspace events for teen brewing workshops \u2014 \" +\n                \"Sprecher Brewery hosts one every month!\"\n            );\n            return;\n        }\n\n        // Duty status gate\n        if (idv.duty_status === 'active') {\n            actions.output(\n                \"Thank you for your service. Per our policy, we pause returns on orders shipped to APO/FPO addresses \" +\n                \"while a customer is on active duty. Your account is flagged accordingly. \" +\n                \"Please contact us at support@drinkforge.com when you return \u2014 we'll take care of you.\"\n            );\n            return;\n        }\n\n        // Verified civilian adult \u2014 get order\n        const orderResp = await fetch(MCP + '/tools/get_order', {\n            method: 'POST',\n            headers: {'Content-Type': 'application/json'},\n            body: JSON.stringify({order_id: orderId, customer_id: idv.customer_id})\n        });\n        const order = await orderResp.json();\n\n        const items = order.items.map(i => `${i.name} ($${i.price})`).join(', ');\n        const langPref = context.lang_pref;\n\n        if (langPref === 'es') {\n            actions.output(\n                `Su pedido ${order.order_id} est\u00e1 **${order.status === 'delivered' ? 'entregado' : order.status}**. ` +\n                `Art\u00edculos: ${items}. Total: $${order.total}. ` +\n                `\u00bfLe gustar\u00eda iniciar una devoluci\u00f3n?`\n            );\n        } else {\n            actions.output(\n                `Your order **${order.order_id}** is **${order.status}**. ` +\n                `Items: ${items}. Total: $${order.total}. ` +\n                `Would you like to start a return (RMA)?`\n            );\n        }\n\n        // Store for follow-up\n        context.last_order  = order;\n        context.last_idv    = idv;\n\n    } else if (/rma|return|refund|replace/i.test(text) && context.last_order) {\n        // RMA creation\n        const order = context.last_order;\n        const idv   = context.last_idv;\n        const rmaResp = await fetch(MCP + '/tools/create_rma', {\n            method: 'POST',\n            headers: {'Content-Type': 'application/json'},\n            body: JSON.stringify({\n                order_id:    order.order_id,\n                customer_id: idv.customer_id,\n                product:     order.items[0].name,\n                reason:      'Customer requested return'\n            })\n        });\n        const rma = await rmaResp.json();\n        actions.output(\n            `Return initiated! Your RMA number is **${rma.rma_id}**. ` +\n            `A prepaid shipping label will be emailed to you within 15 minutes. ` +\n            `Refund processes in 3-5 business days after we receive the item.`\n        );\n\n    } else if (/espa\u00f1ol|spanish|habla/i.test(text)) {\n        // Language switch\n        context.lang_pref = 'es';\n        actions.output(\n            '\u00a1Por supuesto! Puedo ayudarle en espa\u00f1ol. ' +\n            'Soy BrewBot, el asistente de DrinkForge. ' +\n            '\u00bfCu\u00e1l es su n\u00famero de pedido?'\n        );\n\n    } else {\n        // FAQ fallback\n        actions.output(\n            \"I'm BrewBot, DrinkForge's support assistant! I can help with:\\n\" +\n            \"- **Order status** \u2014 just give me your order number (e.g., DF-2847)\\n\" +\n            \"- **Returns & RMAs** \u2014 I'll create the label\\n\" +\n            \"- **Product questions** \u2014 3D-printed PETG brewing systems\\n\" +\n            \"- **Shipping** \u2014 3-5 days US, 7-14 international\\n\\n\" +\n            \"What can I help you with?\"\n        );\n    }\n}\nmain();"
+            }
+        }
+    ]
+}

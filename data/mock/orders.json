@@ -1,0 +1,35 @@
+[
+  {
+    "order_id": "DF-2847",
+    "customer_id": "cust-001",
+    "status": "delivered",
+    "items": [
+      {"product_id": "prod-001", "name": "DrinkForge Starter Kit", "qty": 1, "price": 89.99}
+    ],
+    "total": 89.99,
+    "shipped_date": "2026-06-20",
+    "tracking": "USPS9400111899223456789012"
+  },
+  {
+    "order_id": "DF-1203",
+    "customer_id": "cust-002",
+    "status": "in_transit",
+    "items": [
+      {"product_id": "prod-003", "name": "Fermentation Lid (PETG)", "qty": 2, "price": 14.99}
+    ],
+    "total": 29.98,
+    "shipped_date": "2026-06-24",
+    "tracking": "UPS1Z999AA10123456784"
+  },
+  {
+    "order_id": "DF-3301",
+    "customer_id": "cust-003",
+    "status": "processing",
+    "items": [
+      {"product_id": "prod-002", "name": "Tap Assembly Kit", "qty": 1, "price": 34.99}
+    ],
+    "total": 34.99,
+    "shipped_date": null,
+    "tracking": null
+  }
+]

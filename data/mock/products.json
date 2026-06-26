@@ -1,0 +1,50 @@
+[
+  {
+    "id": "prod-001",
+    "name": "DrinkForge Starter Kit",
+    "category": "kit",
+    "price": 89.99,
+    "in_stock": true,
+    "description": "Complete 3D-printable home brewing system. Modular fermenter, tap, and accessories. Food-safe PETG. Brews up to 5 gallons."
+  },
+  {
+    "id": "prod-002",
+    "name": "Tap Assembly Kit",
+    "category": "part",
+    "price": 34.99,
+    "in_stock": true,
+    "description": "Full tap assembly for DrinkForge fermenters. PETG body, stainless steel hardware. Compatible with all DrinkForge models."
+  },
+  {
+    "id": "prod-003",
+    "name": "Fermentation Lid (PETG)",
+    "category": "part",
+    "price": 14.99,
+    "in_stock": true,
+    "description": "Food-safe PETG fermentation lid. Includes airlock port. Fits standard 6-gallon buckets and DrinkForge fermenter bodies."
+  },
+  {
+    "id": "prod-004",
+    "name": "Brew Timer Pro",
+    "category": "accessory",
+    "price": 24.99,
+    "in_stock": true,
+    "description": "Digital brew timer with temperature alerts. Pairs with DrinkForge app. Waterproof housing, magnetic mount."
+  },
+  {
+    "id": "prod-005",
+    "name": "Milwaukee Makerspace Bundle",
+    "category": "kit",
+    "price": 119.99,
+    "in_stock": false,
+    "description": "Limited edition bundle with Starter Kit + all STL print files + 1-year Makerspace membership. Milwaukee pickup only."
+  },
+  {
+    "id": "prod-006",
+    "name": "Sprecher Collab Tap",
+    "category": "accessory",
+    "price": 49.99,
+    "in_stock": true,
+    "description": "Sprecher Brewery collaboration tap handle. PETG + brass. Limited run. Pairs with any DrinkForge fermenter."
+  }
+]

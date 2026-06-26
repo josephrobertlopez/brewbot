@@ -1,0 +1,74 @@
+[
+  {
+    "id": "faq-001",
+    "question": "What is DrinkForge?",
+    "answer": "DrinkForge is a Milwaukee-based company making 3D-printable home brewing systems. We design modular fermenter components, custom taps, and brew accessories you can print at home or order pre-printed. Our mission: craft beer without the craft-supply markup.",
+    "tags": ["general", "brand"]
+  },
+  {
+    "id": "faq-002",
+    "question": "Can I order replacement parts?",
+    "answer": "Absolutely. Every DrinkForge component is available individually. Head to drinkforge.com/parts, find your model, and order the specific piece. Most parts ship within 2 business days from our Milwaukee warehouse.",
+    "tags": ["parts", "ordering"]
+  },
+  {
+    "id": "faq-003",
+    "question": "What materials are your 3D-printed parts made from?",
+    "answer": "Food-safe PETG for anything that touches liquid — fermenters, tubing connectors, spigots. PLA for decorative or structural parts that stay dry. All our print files are on Printables.com if you want to print your own.",
+    "tags": ["materials", "safety"]
+  },
+  {
+    "id": "faq-004",
+    "question": "How long does standard shipping take?",
+    "answer": "3–5 business days within the continental US via USPS Priority or UPS Ground. Milwaukee locals: free same-day pickup at our Riverwest workshop. International orders ship within 7–14 days, duties paid by customer.",
+    "tags": ["shipping", "delivery"]
+  },
+  {
+    "id": "faq-005",
+    "question": "Do you ship internationally?",
+    "answer": "Yes, to 40+ countries. Select your country at checkout for a live shipping quote. We ship DDP to Canada and the EU — no surprise customs bills. Other regions ship DDU; local duties may apply.",
+    "tags": ["shipping", "international"]
+  },
+  {
+    "id": "faq-006",
+    "question": "What is your return policy?",
+    "answer": "30-day returns on unused, unassembled items in original packaging. If a part arrived damaged or defective, we replace it free — no return required, just send a photo. Custom or personalized prints are final sale.",
+    "tags": ["returns", "policy"]
+  },
+  {
+    "id": "faq-007",
+    "question": "How do I start a return or RMA?",
+    "answer": "I can start that right here. Tell me your order number and which item you'd like to return or replace, and I'll create the RMA. You'll get a prepaid label by email within 15 minutes. Refunds process within 3–5 business days after we receive the item.",
+    "tags": ["returns", "rma"]
+  },
+  {
+    "id": "faq-008",
+    "question": "Are DrinkForge products legal for home brewing?",
+    "answer": "Home brewing beer, cider, and non-distilled beverages is legal for personal use in all 50 US states (up to 100 gallons per adult per year). Distilling spirits requires a federal permit — DrinkForge does not sell distillation equipment.",
+    "tags": ["legal", "compliance"]
+  },
+  {
+    "id": "faq-009",
+    "question": "Does DrinkForge offer a warranty?",
+    "answer": "One year on manufacturing defects for all pre-printed parts. Print files (STLs) are licensed for personal use with no warranty. Our PETG food-safe filament carries a 90-day seal integrity guarantee.",
+    "tags": ["warranty", "policy"]
+  },
+  {
+    "id": "faq-010",
+    "question": "Can I use DrinkForge equipment to brew kombucha or hard seltzer?",
+    "answer": "Yes — our fermenters work great for kombucha, hard seltzer, kefir, and jun. The food-safe PETG handles the acidity. Use a separate fermenter for kombucha if you're also brewing beer.",
+    "tags": ["compatibility", "kombucha"]
+  },
+  {
+    "id": "faq-011",
+    "question": "How do I track my order?",
+    "answer": "Tracking info lands in your confirmation email within 24 hours of shipment. Tell me your order number and I'll pull the current status right now. If it's been more than 5 business days without a tracking update, I'll flag it for our warehouse team.",
+    "tags": ["orders", "tracking"]
+  },
+  {
+    "id": "faq-012",
+    "question": "Do you offer bulk or business discounts?",
+    "answer": "Yes — 10% off orders of 10+ units, 20% off 50+, and custom pricing for makerspaces, homebrew clubs, and retail partners. Milwaukee Makerspace members get a standing 15% with their member ID.",
+    "tags": ["discounts", "business"]
+  }
+]

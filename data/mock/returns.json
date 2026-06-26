@@ -1,0 +1,10 @@
+[
+  {
+    "rma_id": "RMA-00267BBB",
+    "order_id": "DF-2847",
+    "customer_id": "cust-001",
+    "product": "DrinkForge Starter Kit",
+    "reason": "Customer requested return",
+    "status": "pending"
+  }
+]
