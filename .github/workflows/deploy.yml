@@ -1,0 +1,35 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+      - name: Deploy MCP server
+        run: railway up --service mcp-server
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+
+  deploy-cognigy:
+    runs-on: ubuntu-latest
+    needs: deploy-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Cognigy CLI
+        run: npm install -g @cognigy/cognigy-cli
+      - name: Restore Cognigy snapshot
+        run: |
+          cd cognigy
+          cognigy restore
+        env:
+          CAI_APIKEY: ${{ secrets.COGNIGY_API_KEY }}
+          CAI_BASEURL: https://api-trial.cognigy.ai
+          CAI_AGENT: ${{ secrets.COGNIGY_AGENT_ID }}
+          CAI_AGENTDIR: ./agent
+          CAI_PLAYBOOK_TIMEOUT_SECONDS: "120"
