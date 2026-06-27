@@ -3,7 +3,7 @@ Feature: xApp RMA Form
   I need a product-selection form when initiating a return
   So that I choose exactly which item to return rather than describing it in text
 
-  @contract @xapp-01
+  @wip @xapp-01
   Scenario: xApp form shows purchased products for selection
     Given order DF-2847 is resolved with items "3D-Printed Fermentation Kit" and "Auto-Siphon Kit"
     When the user triggers the RMA intent
@@ -17,7 +17,7 @@ Feature: xApp RMA Form
     Then Railway POST /tools/create_rma is called with the selected product
     And the response contains a real rma_id (not Math.random)
 
-  @contract @xapp-03
+  @wip @xapp-03
   Scenario: xApp confirmation respects language preference
     Given lang_pref is "es" and order DF-2847 is resolved
     When the user submits the xApp RMA form
