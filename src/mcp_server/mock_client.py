@@ -50,3 +50,7 @@ def append_return(rma: dict) -> None:
 def generate_rma_id() -> str:
     """Generate RMA ID."""
     return f"RMA-{uuid4().hex[:8].upper()}"
+
+
+def get_workshops() -> list:
+    return _load_json("workshops")

@@ -47,10 +47,11 @@ mock_data, airtable_client   (L0 — data backends, no deps)
 | idv_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
 | faq_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
 | lang_switch | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
+| workshop_finder | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
 | order_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
 | rma_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
 | xapp_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| graph | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
+| graph | ![RED](https://img.shields.io/badge/status-RED-red) (E2E — @wip, verified manually) |
 
 ---
 

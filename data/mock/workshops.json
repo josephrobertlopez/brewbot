@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Sprecher Brewery Teen Workshop",
+    "date": "2026-07-12",
+    "time": "10:00am",
+    "location": "Sprecher Brewing Co., Milwaukee",
+    "price": "free",
+    "min_age": 14,
+    "max_age": 20,
+    "url": "milwaukeemakerspace.org"
+  },
+  {
+    "name": "Milwaukee Makerspace Homebrew Meetup",
+    "date": "2026-07-19",
+    "time": "6:00pm",
+    "location": "Milwaukee Makerspace, 2555 N 30th St",
+    "price": "$15",
+    "min_age": 21,
+    "max_age": null,
+    "url": "milwaukeemakerspace.org"
+  },
+  {
+    "name": "Lakefront Brewery Tasting & Tour",
+    "date": "2026-07-26",
+    "time": "2:00pm",
+    "location": "Lakefront Brewery, 1872 N Commerce St, Milwaukee",
+    "price": "$20",
+    "min_age": 21,
+    "max_age": null,
+    "url": "lakefrontbrewery.com"
+  }
+]

@@ -64,6 +64,23 @@ class LogDecisionResponse(BaseModel):
     logged: bool
 
 
+class WorkshopEvent(BaseModel):
+    name: str
+    date: str
+    time: str
+    location: str
+    price: str
+    url: str
+
+
+class WorkshopFinderRequest(BaseModel):
+    customer_age: int
+
+
+class WorkshopFinderResponse(BaseModel):
+    events: list[WorkshopEvent]
+
+
 # Endpoints
 @app.get("/health")
 async def health():
@@ -145,6 +162,17 @@ async def log_decision(req: LogDecisionRequest):
     )
     print(log_line)
     return LogDecisionResponse(logged=True)
+
+
+@app.post("/tools/workshop_finder", response_model=WorkshopFinderResponse)
+async def workshop_finder(req: WorkshopFinderRequest):
+    workshops = mock_client.get_workshops()
+    events = [
+        w for w in workshops
+        if (w.get("min_age") is None or req.customer_age >= w["min_age"])
+        and (w.get("max_age") is None or req.customer_age <= w["max_age"])
+    ]
+    return WorkshopFinderResponse(events=[WorkshopEvent(**e) for e in events])
 
 
 @app.get("/xapp/rma", response_class=HTMLResponse)
