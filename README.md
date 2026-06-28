@@ -33,7 +33,11 @@ mock_data, airtable_client   (L0 — data backends, no deps)
           ↓
       xapp_node               (L4 — Cognigy xApp product-selection UI)
           ↓
-        graph                 (L5 — top, integration)
+        graph                 (L5 — E2E integration, @wip)
+          ↓
+teleprompter  cicd            (L5b/L6 — demo tooling + CI/CD pipeline)
+          ↓
+     live_update              (L6 — push-to-deploy demo moment)
 ```
 
 ### Build Status
@@ -52,6 +56,9 @@ mock_data, airtable_client   (L0 — data backends, no deps)
 | rma_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
 | xapp_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
 | graph | ![RED](https://img.shields.io/badge/status-RED-red) (E2E — @wip, verified manually) |
+| teleprompter | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
+| cicd | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
+| live_update | ![RED](https://img.shields.io/badge/status-RED-red) (pending first deploy) |
 
 ---
 

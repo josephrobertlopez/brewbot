@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrewBot Demo Teleprompter</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0f1117;
+      color: #e6edf3;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      height: 100vh;
+    }
+
+    .left-pane {
+      width: 38%;
+      background: #161b22;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+
+    .right-pane {
+      width: 62%;
+      background: #0f1117;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid #30363d;
+    }
+
+    #timer {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #e3b341;
+      z-index: 100;
+    }
+
+    #webchat-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: white;
+    }
+
+    .webchat-placeholder {
+      text-align: center;
+      padding: 40px;
+      color: #8b949e;
+    }
+
+    .webchat-placeholder p {
+      margin: 10px 0;
+    }
+
+    .cue {
+      margin-bottom: 20px;
+      padding: 15px;
+      border-left: 3px solid transparent;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .cue.active {
+      border-left-color: #58a6ff;
+      background: #1c2333;
+    }
+
+    .cue-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-type {
+      background: #58a6ff;
+      color: #0d1117;
+    }
+
+    .badge-say {
+      background: #3fb950;
+      color: #0d1117;
+    }
+
+    .badge-risk {
+      background: #e3b341;
+      color: #0d1117;
+    }
+
+    .cue-phase {
+      color: #8b949e;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 20px 0 10px 0;
+      padding: 0;
+      border: none;
+    }
+
+    .cue-content {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #c9d1d9;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      font-size: 12px;
+      color: #8b949e;
+      z-index: 100;
+    }
+
+    .controls div {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="left-pane">
+    <div id="timer">00:00</div>
+
+    <div class="cue cue-phase">5-MIN CX DEMO</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-risk">⚠ RISK</span>
+      </div>
+      <div class="cue-content">Pre-warm: curl /health first. Don't reload webchat mid-demo.</div>
+    </div>
+
+    <div class="cue cue-phase">[0:00] Greeting</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">hi</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">DrinkForge is a Milwaukee brewing equipment company — 3D-printable fermenters. BrewBot is their 24/7 support agent.</div>
+    </div>
+
+    <div class="cue cue-phase">[0:30] Order Status — 3rd-Party API</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">DF-2847</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Live call to Railway FastAPI backend — simulating a 3rd-party OMS. Parses order ID from free text. Session context caches the order.</div>
+    </div>
+
+    <div class="cue cue-phase">[1:30] RMA xApp</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">I want to return the fermentation kit</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Cognigy xApp — native UI overlay, no redirect. Customer picks item directly.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Select '3D-Printed Fermentation Kit' → click Request Return</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">RMA ID is a real UUID from the backend.</div>
+    </div>
+
+    <div class="cue cue-phase">[2:30] FAQ — Knowledge Store</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">what's your return policy?</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Semantic search over Cognigy Knowledge Store — 12 entries, nomic-embed-text. Meaning-based, not keyword.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">do you ship internationally?</div>
+    </div>
+
+    <div class="cue cue-phase">[3:15] Language Switch</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">habla español</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Mid-conversation language switch — context preserved, persona shifts.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">DF-2847</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Order status comes back in Spanish. Language preference persists across turns.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-risk">⚠ RISK</span>
+      </div>
+      <div class="cue-content">If FAQ answers come back in English: 'ES FAQ is next sprint — architecture is there, just needs ES chunks in the store'</div>
+    </div>
+
+    <div class="cue cue-phase">[3:45] Guardrails + Workshop Finder</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">DF-1203</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Age gate fires before any data surfaces — context.last_order stays null, zero data leak.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Routes to Workshop Finder: age-filtered events from Railway endpoint.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">are there any brewing events near me?</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Workshop finder callable directly too — returns age-appropriate Milwaukee events.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">DF-3301</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Active-duty gate — respectful close, no data exposed, routed to support@drinkforge.com.</div>
+    </div>
+
+    <div class="cue cue-phase">[4:30] Close</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Five minutes: live order lookup, native xApp return flow, semantic FAQ, language switch, policy guardrails, workshop finder — all in Cognigy Webchat, backend on Railway.</div>
+    </div>
+
+    <div class="cue cue-phase" style="margin-top: 40px;">10-MIN BEHIND THE SCENES</div>
+
+    <div class="cue cue-phase">[0:00] LDD Methodology</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Lattice-Driven Development — the dependency graph IS the spec. Every node had a Behave BDD contract in RED before a line of implementation.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Show: lattice.py + .ldd/*.status files</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">`behave specs/features/ --tags=@contract,~@wip` — all green. @wip scenarios are the E2E graph, manually verified.</div>
+    </div>
+
+    <div class="cue cue-phase">[1:00] Architecture</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">User message → Router Code v3.1 → sets context.intent → Lookup node → branches to HTTP/Knowledge/xApp.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">GoTo + isEntryPoint = canonical fan-in pattern (Cognigy flows are strict trees).</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">HTTP response always wrapped: {result: body, statusCode: 200} — always read .result.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">xApp submit path: input.data._cognigy._app.payload.selected_product</div>
+    </div>
+
+    <div class="cue cue-phase">[2:30] Cognigy Gotchas</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">xApp HTML injection via CognigyScript in &lt;script&gt; tag — no Template Data field on trial.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">xApp submit = new flow turn: Router checks input.data.selected_product FIRST.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Knowledge Store: add FAQ = add chunk. Zero flow changes.</div>
+    </div>
+
+    <div class="cue cue-phase">[4:00] Railway + FastAPI</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">FastAPI on Railway free tier. Cold-start warm-up: curl /health 2 min before demo.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Show endpoint table: order/{id}, create_rma (uuid4), workshop_finder (age-filtered), /xapp/rma HTML.</div>
+    </div>
+
+    <div class="cue cue-phase">[5:00] Guardrails</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Gate fires BEFORE context.last_order is set — even if downstream tries to read it, it's null. Pre-condition, not post-check.</div>
+    </div>
+
+    <div class="cue cue-phase">[6:00] Credential Management</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">No credential appeared in shell, context window, log, or git history. rbw + secrets-router MCP issues opaque 300s-TTL handles. Cognigy API key injected via CDP without surfacing.</div>
+    </div>
+
+    <div class="cue cue-phase">[7:00] OKF Knowledge Files</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Every Cognigy gotcha in an Open Knowledge Format file — vendor-neutral markdown. xApp payload path, HTTP wrapping, Monaco trick. Format not platform.</div>
+    </div>
+
+    <div class="cue cue-phase">[8:00] Live CI/CD Demo</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Now I'm going to add a new workshop event — live.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-type">TYPE</span>
+      </div>
+      <div class="cue-content">(paste git commit command in terminal)</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Switch to GitHub Actions → CI runs → Railway auto-deploys.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-risk">⚠ RISK</span>
+      </div>
+      <div class="cue-content">~60 seconds total. Narrate the pipeline while it runs.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Ask bot: 'are there any brewing events near me?' → new event appears.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Commit to customer-visible change: 60 seconds. That's the full LDD pipeline end to end.</div>
+    </div>
+
+    <div class="cue cue-phase">[9:00] Reproducibility</div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">DEPLOY.md: reproducible from a fresh account — Railway in 3 commands, Cognigy flow recreated from brewbot_code_node.js + guide.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Honest: chart.json is a 4-node stub. DEPLOY.md says so explicitly. No hidden tribal knowledge.</div>
+    </div>
+
+    <div class="cue">
+      <div class="cue-header">
+        <span class="badge badge-say">SAY</span>
+      </div>
+      <div class="cue-content">Pause for questions.</div>
+    </div>
+
+    <div class="controls">
+      <div><strong>SPACE</strong> = Next cue</div>
+      <div><strong>↑</strong> = Previous cue</div>
+    </div>
+  </div>
+
+  <div class="right-pane">
+    <iframe id="webchat-frame"></iframe>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const webchatUrl = params.get('webchat');
+    const frame = document.getElementById('webchat-frame');
+
+    if (webchatUrl) {
+      frame.src = webchatUrl;
+    } else {
+      frame.innerHTML = '<div class="webchat-placeholder"><p>No webchat URL provided</p><p>Use: ?webchat=&lt;url&gt;</p></div>';
+    }
+
+    let currentCue = -1;
+    const cues = document.querySelectorAll('.cue');
+
+    function activate(idx) {
+      cues.forEach(c => c.classList.remove('active'));
+      if (idx >= 0 && idx < cues.length) {
+        cues[idx].classList.add('active');
+        cues[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      currentCue = idx;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        activate(currentCue + 1);
+        startTimer();
+      }
+      if (e.code === 'ArrowUp') {
+        e.preventDefault();
+        activate(currentCue - 1);
+      }
+    });
+
+    let timerInterval = null, startTime = null;
+    function startTimer() {
+      if (timerInterval) return;
+      startTime = Date.now();
+      timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        const m = Math.floor(elapsed / 60).toString().padStart(2, '0');
+        const s = (elapsed % 60).toString().padStart(2, '0');
+        document.getElementById('timer').textContent = m + ':' + s;
+      }, 500);
+    }
+  </script>
+</body>
+</html>

@@ -20,8 +20,14 @@ LATTICE = {
     "rma_node":         ["order_node"],
     # L4 — xApp form (Cognigy-native; wraps rma_node with product-selection UI)
     "xapp_node":        ["rma_node"],
-    # L5 — graph (top)
+    # L5 — graph (top, @wip — Cognigy E2E, manually verified)
     "graph":            ["idv_node", "faq_node", "order_node", "xapp_node", "lang_switch", "workshop_finder"],
+    # L5b — demo tooling (depends on backend only, not Cognigy flow)
+    "teleprompter":     ["mcp_server"],
+    # L6 — CI/CD pipeline (parallel to teleprompter)
+    "cicd":             ["mcp_server"],
+    # L6 — live update demo (needs both CI/CD and teleprompter)
+    "live_update":      ["cicd", "teleprompter"],
 }
 
 CONSTRAINTS = {
@@ -37,6 +43,9 @@ CONSTRAINTS = {
     "rma_node":         {"allowed_imports": ["order_node", "mcp_server"]},
     "xapp_node":        {"allowed_imports": ["rma_node", "mcp_server"]},
     "graph":            {"allowed_imports": ["idv_node", "faq_node", "order_node", "xapp_node", "lang_switch", "workshop_finder"]},
+    "teleprompter":     {"allowed_imports": []},
+    "cicd":             {"allowed_imports": []},
+    "live_update":      {"allowed_imports": ["cicd", "teleprompter"]},
 }
 
 STATUS_FILE_PATTERN = ".ldd/{node}.status"

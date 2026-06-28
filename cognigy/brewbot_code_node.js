@@ -76,6 +76,25 @@ if (orderMatch) {
   const rmaId = 'RMA-' + (10000 + Math.floor(Math.random() * 90000));
   actions.output('Return initiated! Your RMA is **' + rmaId + '** for order ' + context.last_order.order_id + '. Prepaid label emailed within 15 min. Refund in 3–5 business days after receipt.');
 
+} else if (/workshop|event|class|brew.*event|event.*brew|makerspace|sprecher/i.test(text)) {
+  const age = context.last_order ? context.last_order.customer.age : 25;
+  const allWorkshops = [
+    { name: "Sprecher Brewery Teen Workshop", date: "July 12", time: "10:00am", location: "Sprecher Brewing Co., Milwaukee", price: "free", min_age: 14, max_age: 20 },
+    { name: "Milwaukee Makerspace Homebrew Meetup", date: "July 19", time: "6:00pm", location: "Milwaukee Makerspace, 2555 N 30th St", price: "$15", min_age: 21, max_age: null },
+    { name: "Lakefront Brewery Tasting & Tour", date: "July 26", time: "2:00pm", location: "Lakefront Brewery, 1872 N Commerce St", price: "$20", min_age: 21, max_age: null }
+  ];
+  const events = allWorkshops.filter(function(w) {
+    return age >= w.min_age && (w.max_age === null || age <= w.max_age);
+  });
+  if (events.length === 0) {
+    actions.output("No upcoming events match your age group right now. Check back next month!");
+  } else {
+    var list = events.map(function(e) {
+      return '• **' + e.name + '** — ' + e.date + ', ' + e.time + ' (' + e.price + ')\n  ' + e.location;
+    }).join('\n');
+    actions.output("Upcoming Milwaukee brewing events for you:\n" + list + "\n\nRegister at milwaukeemakerspace.org");
+  }
+
 } else if (/español|espanol|spanish|habla/i.test(text)) {
   context.lang_pref = 'es';
   actions.output('¡Por supuesto! Soy BrewBot, el asistente de DrinkForge. ¿Cuál es su número de pedido?');
