@@ -74,20 +74,39 @@ what runs on trial.cognigy.ai (no drift between docs and reality).
 | `cognigy/brewbot_router_node.js` | Human-readable source of the Router Code node (paste-on-edit) |
 | `/mcp_server/main.py` | Backend the HTTP Request nodes call (`/tools/get_order`, `/tools/create_rma`, `/xapp/rma`, …) |
 
+### Config file (gitignored — never commit API key)
+
+Create `/path/to/cog-config.json` outside the repo:
+```json
+{
+  "baseUrl": "https://api-trial.cognigy.ai",
+  "apiKey": "<key from trial.cognigy.ai/me → API Keys>",
+  "agent": "6a3dad12d27c82ba3cca9b9e",
+  "agentDir": "./cognigy/agent",
+  "playbookTimeoutSeconds": 60
+}
+```
+
 ### Pulling the live agent into git (clone)
 
 ```bash
-# config.json (gitignored — holds the Management API key from /me → API Keys) is
-# kept OUTSIDE the repo. baseUrl is the bare host; the SDK adds /new/v2.0 itself.
-#   { "baseUrl":"https://api-trial.cognigy.ai", "apiKey":"<key>",
-#     "agent":"6a3dad12d27c82ba3cca9b9e", "agentDir":"./cognigy/agent" }
-cognigy clone -c /path/to/config.json -y   # live → cognigy/agent/
+cognigy clone -c /path/to/cog-config.json -y   # live → cognigy/agent/
 ```
 
 ### Pushing repo changes back to live (restore)
 
 ```bash
-cognigy restore -c /path/to/config.json -y  # cognigy/agent/ → live  (use with care)
+cognigy restore -c /path/to/cog-config.json -y  # cognigy/agent/ → live  (patches existing nodes)
+```
+
+### New-project bootstrap (create nodes from scratch)
+
+`cognigy restore` only PATCHes existing nodes — it silently skips nodes whose `_id` isn't in the live flow. For a fresh project or when nodes are added to chart.json:
+
+```bash
+python scripts/cognigy_bootstrap.py --config /path/to/cog-config.json
+# Creates missing nodes via REST API, wires them, then:
+cognigy clone -c /path/to/cog-config.json -y   # capture real IDs
 ```
 
 ### Editing the flow by hand
@@ -106,7 +125,7 @@ Lookup by intent
   ├─ rma → HTTP Request → POST /tools/create_rma
   ├─ faq → Say (inline FAQ, keyword-matched in Router Code)
   ├─ lang_switch → Say (Spanish persona response)
-  ├─ workshop → Say (mock data from Router Code; HTTP wiring TODO)
+  ├─ workshop → HTTP Request (POST /tools/workshop_finder) → Code (format events)
   └─ guardrail → age-gate check (22+ allowed, <22 → redirect)
        ↓
    xApp: Show HTML → POST to /xapp/rma on submit
@@ -126,23 +145,23 @@ Lookup by intent
 
 ---
 
-### 2. Workshop Finder HTTP-Node Wiring (PENDING)
+### 2. Workshop Finder HTTP-Node Wiring (DONE — 2026-06-28)
 
-**Current state:** 
-- Endpoint is **live + curl-verified**: `POST /tools/workshop_finder` returns filtered workshop events
-- Bot currently answers workshop questions from **mock data** in Router Code (brewbot_router_node.js line 41)
+**Live state:**
+- Router v3.3 (live): detects workshop intent, sets `context.intent = 'workshop'`
+- Switch.case(workshop).next → HTTP Request → Code — wired and verified in chart.json
+- Node IDs: Case `6a41eeee...c04`, HTTP `6a41f1f3...b5`, Code `6a41f1f4...d6`
 
-**What's needed to ship:**
-1. In Cognigy flow, create a new Lookup case branch for intent='workshop'
-2. Add an HTTP Request node: `POST /tools/workshop_finder`
-3. Bind the response to a Say node
+**What the wiring does:**
+1. Case node: routes `context.intent == 'workshop'` branch
+2. HTTP Request node: `POST https://brewbot-production.up.railway.app/tools/workshop_finder` with `{"customer_age": {{context.customer_age || 25}}}`, stores to `context.workshop_response`
+3. Code node: formats `context.workshop_response.result.events` into a human-readable list
 
-**Why not wired yet:**
-- Cognigy Code nodes do NOT support top-level `await`, so calling async endpoints from the Router Code is not feasible
-- HTTP Request nodes must be on the Cognigy canvas, not inside Code nodes
-- This is a 5-minute canvas edit once prioritized
-
-**FDE demo readiness:** Workshop questions are handled gracefully via mock data; full HTTP wiring is a follow-up.
+**To bootstrap nodes in a new project:**
+```bash
+python scripts/cognigy_bootstrap.py --config /path/to/cog-config.json
+cognigy clone -c /path/to/cog-config.json -y   # sync real IDs back to chart.json
+```
 
 ---
 
@@ -185,6 +204,7 @@ This codebase is **honest and reproducible:**
 - [ ] Test RMA flow: "return" (should trigger xApp form)
 - [ ] Test age-gate: "check order DF-1203" (age 19 in context → 21+ refusal)
 - [ ] Test Spanish: "hola" (should switch to Spanish persona)
+- [ ] Test workshop: "any brewing events?" (should list 3 Milwaukee events)
 
 ---
 

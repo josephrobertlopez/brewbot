@@ -1,0 +1,7 @@
+{
+  "baseUrl": "https://api-trial.cognigy.ai",
+  "apiKey": "<key from trial.cognigy.ai/me → API Keys>",
+  "agent": "6a3dad12d27c82ba3cca9b9e",
+  "agentDir": "./cognigy/agent",
+  "playbookTimeoutSeconds": 60
+}

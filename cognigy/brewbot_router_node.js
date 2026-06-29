@@ -1,13 +1,12 @@
-// BrewBot Intent Router v3.2 — xApp-aware; FAQ + workshops from deterministic mock data.
+// BrewBot Intent Router v3.3 — workshop intent routed to live HTTP Request node.
 //
 // FAQ note: the Cognigy trial KAI vector index is permanently locked to the original embedding
 // dimension (nomic 768-dim); no cloud model emits 768, so FAQ uses reliable keyword matching
-// instead of the dimension-mismatched Knowledge Search node (which was deleted).
+// instead of Knowledge Search.
 //
-// Workshops: answered from mock data here. NOTE: Cognigy Code nodes do NOT support top-level
-// `await`, so calling /tools/workshop_finder live must be done with a dedicated HTTP Request
-// node on the workshop branch (canvas), not from this Code node. The endpoint IS deployed and
-// curl-verified; wiring it as an HTTP Request node is the path to the live-update demo.
+// Workshops: sets context.intent='workshop', routes to the canvas HTTP Request node
+// (POST /tools/workshop_finder). Cognigy Code nodes do NOT support top-level `await`
+// so the HTTP call is on the canvas, not here.
 //
 // APPLY: paste into the top "Code" (Router) node → Save Node.
 
@@ -26,6 +25,9 @@ if (input.data && input.data.selected_product) {
     context.intent = 'lang_switch';
   } else if (/rma|return|refund|replace|devolver|reembolso|devolución/i.test(text) && context.last_order) {
     context.intent = 'rma';
+  } else if (/workshop|event|class|brewing event|near me|makerspace|tasting/i.test(text)) {
+    context.intent = 'workshop';
+    context.customer_age = context.customer_age || (context.last_idv && context.last_idv.age) || 25;
   } else {
     var FAQ = [
       { q: /return|refund|policy|exchange/i, a: "Our return policy: 30-day returns on unused, unassembled items in original packaging. Damaged or defective on arrival? We replace it free — just send a photo, no return needed. Custom/personalized prints are final sale." },
@@ -38,7 +40,6 @@ if (input.data && input.data.selected_product) {
       { q: /legal|home.?brew|distill/i, a: "Home brewing beer, cider, and non-distilled beverages is legal for personal use in all 50 US states (up to 100 gal/adult/year). Distilling spirits needs a federal permit — we don't sell distillation gear." },
       { q: /kombucha|seltzer|kefir|jun|cider/i, a: "Our fermenters work great for kombucha, hard seltzer, kefir, and jun — the food-safe PETG handles the acidity. Use a separate fermenter for kombucha if you're also brewing beer." },
       { q: /bulk|discount|business|wholesale|club/i, a: "Bulk pricing: 10% off 10+ units, 20% off 50+, and custom pricing for makerspaces, homebrew clubs, and retailers. Milwaukee Makerspace members get a standing 15% with their member ID." },
-      { q: /workshop|event|class|brewing event|near me|makerspace|tasting/i, a: "Milwaukee brewing events coming up: Sprecher Brewery Teen Workshop (Jul 12, free, ages 14–20), Milwaukee Makerspace Homebrew Meetup (Jul 19, $15, 21+), and Lakefront Brewery Tasting & Tour (Jul 26, $20, 21+). Want details on any?" },
       { q: /what is drinkforge|about|who are you|company/i, a: "DrinkForge is a Milwaukee company making 3D-printable home brewing systems — modular fermenters, custom taps, and brew accessories you can print at home or order pre-printed. Craft beer without the craft-supply markup." }
     ];
     var hit = null;
