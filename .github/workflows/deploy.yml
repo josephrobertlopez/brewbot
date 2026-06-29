@@ -21,7 +21,7 @@ jobs:
             echo "::notice::RAILWAY_TOKEN not configured — skipping auto-deploy. Deploy manually with 'railway up --service brewbot'."
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.guard.outputs.enabled == 'true'
 
       - name: Install Railway CLI
