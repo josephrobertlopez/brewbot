@@ -7,15 +7,29 @@ on:
 jobs:
   deploy-mcp:
     runs-on: ubuntu-latest
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      MCP_SERVER_URL: ${{ secrets.MCP_SERVER_URL }}
     steps:
+      - name: Check deploy token
+        id: guard
+        run: |
+          if [ -n "$RAILWAY_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::RAILWAY_TOKEN not configured — skipping auto-deploy. Deploy manually with 'railway up --service brewbot'."
+          fi
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.enabled == 'true'
       - name: Install Railway CLI
+        if: steps.guard.outputs.enabled == 'true'
         run: npm install -g @railway/cli
       - name: Deploy
+        if: steps.guard.outputs.enabled == 'true'
         run: railway up --service brewbot --detach
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
       - name: Health check
+        if: steps.guard.outputs.enabled == 'true'
         run: |
           sleep 15
-          curl -f ${{ secrets.MCP_SERVER_URL }}/health
+          curl -f "$MCP_SERVER_URL/health"
