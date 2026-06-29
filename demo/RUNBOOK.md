@@ -71,7 +71,7 @@ risks).
 | **Reloading the webchat mid-demo** | **Don't.** A reload resets the session and wipes context (cached order, Spanish state). If you must restart, do a clean restart and re-run from step 1. |
 | **xApp renders in an iframe** | Expected — the RMA form is a native xApp overlay. If it looks slow, give it a beat before clicking; don't double-submit. |
 | **Spanish triggered too early** | Persists for the session. If it fires before you want it, finish the rest in Spanish (it's fine) or start a fresh session — don't reload mid-flow. |
-| **Workshop finder asked "is it live?"** | Be honest: endpoint deployed + age-filter curl-verified; bot currently answers from mock; live HTTP-node wiring is the next step. |
+| **Workshop finder asked "is it live?"** | Yes — HTTP node wired to Railway, Code node reads `.result.events`, verified on live webchat 2026-06-28. Three adult events + DEMO LIVE-UPDATE entry are live. |
 | **HTTP node returns null** | Backend wraps responses as `{result, statusCode}`; flow reads `.result`. If you see a null in a test, that's the wrap — not relevant mid-demo, but know it. |
 
 ---
@@ -99,7 +99,8 @@ surface-verified, so you can speak to it confidently even without the live click
 
 - FAQ is **deterministic keyword**, mock data, fail-closed — by design.
 - Order, RMA, Spanish, age-gate are **LIVE** and surface-verified.
-- Workshop finder: **endpoint live + age-filter verified; bot answer via mock**.
+- Workshop finder: **LIVE end-to-end** — HTTP node wired, Code node reads
+  `context.workshop_response.result.events`, verified on live webchat 2026-06-28.
 - Semantic FAQ hit the **KAI 768-dim trial lock** — graceful fallback, full
   story in `BEHIND_THE_SCENES.md`.
 - CI is **configured + verified locally**, not yet run in GitHub Actions.

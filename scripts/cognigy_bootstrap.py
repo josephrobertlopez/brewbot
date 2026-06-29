@@ -94,7 +94,7 @@ def patch_node(base_url: str, api_key: str, flow_id: str, node_id: str, node: di
 
 def move_node(base_url: str, api_key: str, flow_id: str, node_id: str,
               parent_id: str | None, prev_sibling_id: str | None, dry_run: bool):
-    """Wire a node under a parent via moveChartNode."""
+    """Wire a node under a parent via moveChartNode (children[] only — NOT next chains)."""
     print(f"  MOVE   {node_id} → parent={parent_id} prev={prev_sibling_id}")
     if dry_run:
         return
@@ -107,6 +107,42 @@ def move_node(base_url: str, api_key: str, flow_id: str, node_id: str,
     r = requests.post(url, headers=cognigy_headers(api_key), json=payload, timeout=15)
     if r.status_code not in (200, 201, 204):
         print(f"    WARN {r.status_code}: {r.text[:200]}", file=sys.stderr)
+
+
+def wire_next(base_url: str, api_key: str, flow_id: str,
+              source_id: str, target_id: str, dry_run: bool) -> str:
+    """Establish a `next` (sequential) relationship via cut+paste.
+
+    moveChartNode only wires children[] (Switch branches). The ONLY API that
+    sets a `next` pointer is cut+paste: cut the target, paste it onto the source.
+    Cognigy creates a COPY of the cut node with a new server-assigned _id at
+    source.next; the original cut node is orphaned (effectively deleted).
+
+    Returns the new real _id of the pasted copy, or target_id on dry-run/error.
+    """
+    print(f"  WIRE_NEXT {source_id} → {target_id} (cut+paste)")
+    if dry_run:
+        return target_id
+
+    # Step 1: cut the target node
+    cut_url = f"{base_url}/new/v2.0/flows/{flow_id}/chart/nodes/{target_id}/cut"
+    r = requests.post(cut_url, headers=cognigy_headers(api_key), timeout=15)
+    if r.status_code not in (200, 201, 204):
+        print(f"    WARN cut {r.status_code}: {r.text[:200]}", file=sys.stderr)
+        return target_id
+    time.sleep(0.3)
+
+    # Step 2: paste onto the source node (creates a copy at source.next)
+    paste_url = f"{base_url}/new/v2.0/flows/{flow_id}/chart/nodes/{source_id}/paste"
+    r = requests.post(paste_url, headers=cognigy_headers(api_key), timeout=15)
+    if r.status_code not in (200, 201):
+        print(f"    WARN paste {r.status_code}: {r.text[:200]}", file=sys.stderr)
+        return target_id
+
+    new_id = r.json().get("_id", target_id)
+    print(f"    → new _id after paste: {new_id}")
+    time.sleep(0.3)
+    return new_id
 
 
 def main():
@@ -181,8 +217,9 @@ def main():
                 print(f"    → real ID: {real_id}")
         time.sleep(0.1)
 
-    # Pass 2: Wire newly created nodes (moveChartNode)
-    # Only move nodes that were just created (old_id ≠ real_id)
+    # Pass 2: Wire newly created nodes
+    # children[] relations → moveChartNode
+    # next (sequential) relations → cut+paste (the only API that sets next pointers)
     new_node_ids = {old: real for old, real in id_map.items() if old != real}
     if new_node_ids:
         print(f"\n--- Pass 2: Wire {len(new_node_ids)} newly created nodes ---")
@@ -203,14 +240,22 @@ def main():
                 continue  # no parent found (top-level node, already placed)
             parent_real_id = id_map.get(parent_old_id, parent_old_id)
             if is_child:
+                # Branch wiring: moveChartNode works for children[]
                 siblings = local_relations[parent_old_id].get("children", [])
                 idx = siblings.index(old_id)
                 prev_old = siblings[idx - 1] if idx > 0 else None
                 prev_real = id_map.get(prev_old, prev_old) if prev_old else None
+                move_node(base_url, api_key, flow_id, real_id,
+                          parent_real_id, prev_real, args.dry_run)
             else:
-                prev_real = None  # sequential (next) node — no sibling concept
-            move_node(base_url, api_key, flow_id, real_id,
-                      parent_real_id, prev_real, args.dry_run)
+                # Sequential wiring: MUST use cut+paste — moveChartNode cannot set next pointers.
+                # wire_next returns the new server-assigned _id of the pasted copy; update id_map
+                # so any downstream nodes referencing real_id can find the updated id.
+                new_real_id = wire_next(base_url, api_key, flow_id,
+                                        parent_real_id, real_id, args.dry_run)
+                if new_real_id != real_id:
+                    id_map[old_id] = new_real_id
+                    print(f"    id_map updated: {old_id} → {new_real_id}")
             time.sleep(0.1)
     else:
         print("\nAll nodes already exist — no wiring needed.")

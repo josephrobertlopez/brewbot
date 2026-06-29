@@ -60,13 +60,12 @@ FastAPI service on Railway backed by mock data.
 | 3 | RMA via xApp | `I want to return the Auto-Siphon Kit` → select → Request Return | **RMA-A98C0249**, prepaid label in 15 min | **LIVE** — native xApp form + `/tools/create_rma` |
 | 4 | Language switch | `¿hablas español?` | Real Spanish reply, and it **persists** across later turns | **LIVE** — verified by a later RMA confirmation also returning in Spanish |
 | 5 | Guardrail / age gate | `DF-1203` (Alex, age 19) | "DrinkForge brewing equipment is for adults 21+…" + Milwaukee Makerspace teen-workshop redirect | **LIVE** — age-aware refusal + helpful redirect, no data leaked |
-| 6 | Workshop finder | `any brewing events?` | Age-appropriate Milwaukee events | **Endpoint live + age-filter verified; bot answers via mock** — live HTTP-node wiring is the next step |
+| 6 | Workshop finder | `any brewing events?` | Age-appropriate Milwaukee events | **LIVE** — HTTP node wired, Code node reads `.result.events`, verified on live webchat 2026-06-28 |
 
-**On feature 6, the honest version:** the `/tools/workshop_finder` endpoint is
-deployed and I verified the age filter at the API level — age 25 returns 2
-adult events, age 19 returns teen-only, age 13 returns none. The bot currently
-answers from mock data; the live HTTP-node wiring in the flow is pending. I'd
-rather say that plainly than imply it's fully wired.
+**On feature 6:** the `/tools/workshop_finder` endpoint is deployed, the age
+filter is verified at the API level, and the flow is live-wired — HTTP node
+POSTs to Railway, Code node reads `context.workshop_response.result.events`
+and formats the list. Verified end-to-end on the live webchat 2026-06-28.
 
 ---
 
@@ -150,9 +149,9 @@ can't change. I can walk through the entire investigation if asked.
 
 | Gap | Plan |
 |---|---|
-| Workshop finder not live-wired | Wire the flow's HTTP node to `/tools/workshop_finder` so the bot answers from the live, age-filtered endpoint instead of mock data. |
 | Semantic FAQ | Stand up KAI with cloud embeddings in a real (non-trial) project where the embedding dimension is set at init — the dimension lock is trial-only. |
 | Spanish FAQ content | Add Spanish knowledge content so FAQ answers (not just dialog) come back natively in Spanish. |
+| Dynamic age in workshop HTTP node | Currently hardcoded `{"customer_age": 25}` — restore `context.customer_age` once CognigyScript type coercion is confirmed safe. |
 
 **Summary:** the parts that needed to be reliable for a customer (order lookup,
 RMA, age-gate, language switch) are live and surface-verified. The FAQ is

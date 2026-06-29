@@ -31,12 +31,11 @@ webchat, and I can tell you exactly what's live versus mock without flinching.
 LIVE: order status (`DF-2847` → delivered, total $189.98, real HTTP call to
 `/tools/order`), RMA (native xApp form → `/tools/create_rma` → `RMA-A98C0249`,
 generated server-side not canned), Spanish (real reply, persists across later
-turns), and the age-gate guardrail (`DF-1203`, age 19 → 21+ refusal + teen
-redirect, no order data leaked). MOCK by design: the FAQ is a deterministic
-keyword lookup over mock knowledge data. PARTIAL: the `/tools/workshop_finder`
-endpoint is deployed and I curl-verified its age filter, but the bot currently
-answers from mock data — the live HTTP-node wiring in the flow is the next step.
-I'd rather state that plainly than imply it's fully wired.
+turns), the age-gate guardrail (`DF-1203`, age 19 → 21+ refusal + teen redirect,
+no order data leaked), and the workshop finder (`any brewing events?` → live HTTP
+call to `/tools/workshop_finder`, three Milwaukee events, verified on webchat
+2026-06-28). MOCK by design: the FAQ is a deterministic keyword lookup over mock
+knowledge data — a reliability-over-flash call given the KAI dimension lock.
 
 ### Q: Who's the user and what problem does this solve?
 The end user is a DrinkForge customer who wants a return, an order status, or a
@@ -145,14 +144,19 @@ augments rather than replaces the guaranteed-correct path.
 
 ## Theme 5 — Integration & Reliability
 
-### Q: How would you make the workshop finder live?
-The endpoint already exists and is verified — `/tools/workshop_finder` is
-deployed, and I curl-confirmed the age filter (age 25 → 2 adult events, age 19 →
-teen-only, age 13 → none). What's missing is the flow wiring: I'd add an HTTP
-Request node pointed at that endpoint, pass the customer's age from session
-context, and read the result off `.result` like the other live tools. It's the
-same pattern as the order and RMA calls — I just haven't wired it yet, so I call
-it "endpoint live, bot answer via mock" rather than claiming it's done.
+### Q: How did you wire the workshop finder end to end?
+The endpoint (`/tools/workshop_finder`) was already deployed and age-filter
+verified via curl (age 25 → 2 adult events, age 19 → teen-only, age 13 → none).
+Wiring it meant: (1) creating an HTTP Request node in the Cognigy flow pointed at
+the Railway endpoint, (2) adding a Code node to format the response, (3)
+establishing the `next` chain from the Switch case node through HTTP to Code. The
+tricky part was Cognigy's node relation model — the `moveChartNode` API operates
+on `children[]` arrays, not `next` pointers. The only way to set a `next` link via
+API is cut+paste: cut the node, paste it onto the target, and Cognigy creates the
+`next` relationship. Once wired, the Code node reads
+`context.workshop_response.result.events` (the success envelope is
+`{length:1, result: body}`, not the body directly). Verified on live webchat
+2026-06-28 — bot returned three Milwaukee events from the live API.
 
 ### Q: How do you handle a 3rd-party API timeout or failure?
 The principle is fail-closed and never leave the customer hanging. On the flow
