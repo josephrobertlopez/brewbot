@@ -177,7 +177,6 @@ async def workshop_finder(req: WorkshopFinderRequest):
 
 @app.get("/xapp/rma", response_class=HTMLResponse)
 async def xapp_rma(order_id: str = ""):
-    items_json = "[]"  # will be populated via xApp SDK context
     return HTMLResponse(content="""<!DOCTYPE html>
 <html>
 <head>
