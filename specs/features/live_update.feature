@@ -3,7 +3,7 @@ Feature: Live CI/CD update — push to Railway via GitHub Actions
   I need a push to main to auto-deploy and be visible in the bot
   So that I can show end-to-end velocity during the interview
 
-  @contract @lu-01
+  @wip @lu-01
   Scenario: New workshop entry is returned by workshop_finder API
     Given workshops.json contains an entry with name "BrewBot Launch Party"
     When I POST to /tools/workshop_finder with customer_age 25

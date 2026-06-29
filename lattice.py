@@ -12,7 +12,7 @@ LATTICE = {
     "guardrail":        ["mcp_server"],
     # L2 — functional nodes
     "idv_node":         ["guardrail"],
-    "faq_node":         ["guardrail"],
+    "faq_node":         ["guardrail"],  # Deterministic keyword matching in Router Code (not Knowledge-AI)
     "lang_switch":      ["guardrail"],
     "workshop_finder":  ["guardrail"],
     # L3 — privileged nodes (require IDV)

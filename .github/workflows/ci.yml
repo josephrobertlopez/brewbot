@@ -19,10 +19,10 @@ jobs:
         run: ruff check src/
       - name: Unit tests
         run: pytest tests/ -v
-      - name: BDD contracts — MCP live
+      - name: BDD contracts — full suite
         env:
           MCP_SERVER_URL: ${{ secrets.MCP_SERVER_URL }}
           AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
           COGNIGY_WEBCHAT_URL: ${{ secrets.COGNIGY_WEBCHAT_URL }}
-        run: behave specs/features/mcp_tools.feature --tags=@contract --no-capture
+        run: behave specs/features/ --tags=@contract,~@wip --no-capture

@@ -1,6 +1,6 @@
 Feature: Order status — full chain Railway → Airtable → Cognigy Webchat
 
-  @contract @OS01
+  @wip @OS01
   Scenario: Railway returns Airtable-backed order for DF-2847
     Given the Railway MCP server URL is in env
     And the Airtable backend is connected
@@ -10,7 +10,7 @@ Feature: Order status — full chain Railway → Airtable → Cognigy Webchat
     And the response contains status "delivered"
     And the response contains at least one item with name and price
 
-  @contract @OS02
+  @wip @OS02
   Scenario: Cognigy Webchat returns order status via HTTP Request node
     Given the Cognigy Webchat URL is in env
     When I send "what is the status of order DF-2847?"

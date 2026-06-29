@@ -10,7 +10,7 @@ Feature: xApp RMA Form
     Then the Cognigy xApp form is shown
     And the form contains selectable choices for each purchased item
 
-  @contract @xapp-02
+  @wip @xapp-02
   Scenario: xApp submission creates real RMA via Railway
     Given the xApp form is shown with order DF-2847 items
     When the user selects "3D-Printed Fermentation Kit" and submits

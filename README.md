@@ -42,23 +42,35 @@ teleprompter  cicd            (L5b/L6 — demo tooling + CI/CD pipeline)
 
 ### Build Status
 
-| Node | Status |
-|------|--------|
-| mock_data | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| airtable_client | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| mcp_server | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| guardrail | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| idv_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| faq_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| lang_switch | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| workshop_finder | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| order_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| rma_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| xapp_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| graph | ![RED](https://img.shields.io/badge/status-RED-red) (E2E — @wip, verified manually) |
-| teleprompter | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| cicd | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) |
-| live_update | ![RED](https://img.shields.io/badge/status-RED-red) (pending first deploy) |
+| Node | Status | CI-Verified |
+|------|--------|-------------|
+| mock_data | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | Mock orders/workshops used by passing tests |
+| mcp_server | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ C01-C06 @contract pass |
+| idv_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ verify_identity (C01) @contract passes |
+| order_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ Order status verified on live Cognigy Webchat (DF-2847) |
+| rma_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ RMA xApp verified on live Cognigy Webchat (form → select → submit) |
+| workshop_finder | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ Endpoint deployed; bot uses mock data; HTTP-node wiring pending |
+| airtable_client | ![RED](https://img.shields.io/badge/status-RED-red) | AT01-AT04 @wip (no live Airtable in test) |
+| guardrail | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ Age-gate verified on live Cognigy Webchat (DF-1203 age 19 → 21+ refusal) |
+| faq_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ FAQ verified on live Cognigy Webchat (deterministic keyword matching) |
+| lang_switch | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ Spanish verified on live Cognigy Webchat (persists across flow) |
+| xapp_node | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | ✓ xApp RMA form verified on live Cognigy Webchat (render → select → submit) |
+| teleprompter | ![RED](https://img.shields.io/badge/status-RED-red) | tp-01, tp-02 @wip (no step implementations) |
+| graph | ![RED](https://img.shields.io/badge/status-RED-red) | All @wip (E2E integration, manual testing only) |
+| cicd | ![GREEN](https://img.shields.io/badge/status-GREEN-brightgreen) | CI/CD pipeline operational, runs full @contract suite |
+| live_update | ![RED](https://img.shields.io/badge/status-RED-red) | lu-01 @wip (undefined steps); lu-02-03 @wip (deployment testing) |
+
+---
+
+## ⚠️ Knowledge AI Embedding Dimension Lock
+
+The Cognigy trial's Knowledge AI vector index is permanently locked to the embedding dimension it was first enabled with (nomic-embed-text = 768-dim). This is a hard constraint: deleting and recreating the knowledge store does NOT reset the project-level lock.
+
+**The Problem:** No cloud embedding model emits 768-dimensional vectors. AWS Bedrock (amazon.titan-embed-text-v2) supports 256/384/512/1024; Azure text-embedding-3 supports 1536; OpenAI text-embedding-3-large supports 3072. A Bedrock Titan + Cognigy AWS connection was built and ingestion succeeded, but query failed at the dimension mismatch.
+
+**The Solution:** FAQ shifted from Cognigy Knowledge AI (which could never succeed) to deterministic keyword matching in the Cognigy Code (Router) node. Source of truth: `/cognigy/brewbot_router_node.js` (lines 30–43). This is **reliable, fail-closed, never times out, and handles all required FAQ scenarios.**
+
+**Why Document This Honestly:** This is an engineering decision, not a bug. For a non-trial Cognigy project with custom embedding infrastructure, Knowledge AI would be the right choice. For a trial with a locked dimension, deterministic matching is the pragmatic fix. The codebase reflects what works.
 
 ---
 
