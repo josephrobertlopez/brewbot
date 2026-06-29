@@ -7,3 +7,11 @@ dist/
 *.local
 cognigy/snapshots/
 data/chroma/
+
+# Cognigy CLI config holds the Management API key — never commit it.
+# Scoped to repo-root + cognigy/ only, so agent IaC (cognigy/agent/**/config.json) stays tracked.
+/config.json
+/cognigy/config.json
+*.key
+cog.key
+cog-config.json

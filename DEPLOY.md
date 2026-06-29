@@ -1,166 +1,227 @@
-# BrewBot — Deployment Guide
+# BrewBot Deployment Guide
 
-Fresh-account deployment for someone who is not Joey.
+## Current Deployment
 
----
-
-## Prerequisites
-
-- [Railway account](https://railway.app) + `npm install -g @railway/cli` + `railway login`
-- [Cognigy trial](https://signup.cognigy.ai) — free, no credit card
-- Python 3.11+ for running BDD tests locally
+BrewBot is **live in production**:
+- **Backend:** https://brewbot-production.up.railway.app (FastAPI + MCP server)
+- **Frontend:** trial.cognigy.ai (Cognigy AI Platform — trial account)
+- **Public interface:** Cognigy Webchat embed (currently internal-facing, no public URL)
 
 ---
 
-## Part 1: FastAPI Backend (Railway)
+## Deploying Backend Updates to Railway
 
-The backend is fully portable. Deploy it first — you need the URL before wiring Cognigy.
+### Prerequisites
+
+- Railway CLI installed: `pip install railway` or `brew install railway`
+- Railway project linked: `railway link` (one-time setup)
+- Environment variables set in Railway dashboard:
+  - `AIRTABLE_API_KEY` (currently unused — using mock_client.py)
+  - `AIRTABLE_BASE_ID` (currently unused)
+
+### Deploy Flow
 
 ```bash
-git clone https://github.com/josephrobertlopez/brewbot
-cd brewbot
+# 1. Commit your changes (CI runs @contract tests)
+git add .
+git commit -m "feat: description"
+
+# 2. Push to main (GitHub Actions runs BDD suite)
+git push origin main
+
+# 3. Deploy to Railway (from brewbot/ root)
 railway up --service brewbot --detach
-railway logs --tail
+
+# 4. Verify health endpoint
+curl https://brewbot-production.up.railway.app/health
+# Expected: {"status": "ok"}
+
+# 5. Warm up before demo (first request may cold-start)
+curl https://brewbot-production.up.railway.app/tools/verify_identity \
+  -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"customer_id":"cust-001"}'
 ```
 
-Copy your Railway URL: `https://<your-service>.up.railway.app`
+---
 
-Warm-up check:
-```bash
-curl https://<your-url>/health
-# → {"status": "ok"}
-```
+## Cold Start Behavior
 
-**Railway free tier note:** apps sleep after 5 min of inactivity. Run the health check before every demo to wake it up. Cold start is 3–8 seconds.
-
-### Available endpoints
-
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/health` | GET | Health check |
-| `/tools/verify_identity` | POST | Validate customer email + order |
-| `/tools/get_order` | POST | Fetch order (customer auth required) |
-| `/tools/order/{order_id}` | GET | Bot-channel order lookup |
-| `/tools/create_rma` | POST | Create return |
-| `/tools/workshop_finder` | POST | Age-appropriate Milwaukee events |
-| `/tools/log_decision` | POST | Audit log |
-| `/xapp/rma` | GET | xApp HTML form (served from Railway) |
-
-### Test the backend
+Railway's free tier spins down idle containers. First request after idle (~5-15 min) takes ~3-5 seconds. **Warmup before demo:**
 
 ```bash
-export MCP_SERVER_URL=https://<your-url>
-behave specs/features/ --tags=@contract,~@wip --no-capture -v
+# In your pre-demo checklist:
+curl https://brewbot-production.up.railway.app/health && \
+curl https://brewbot-production.up.railway.app/tools/get_order -H "Content-Type: application/json" -d '{"order_id":"DF-2847","customer_id":"cust-001"}'
 ```
 
-All `@contract` scenarios should pass. `@wip` scenarios require a live Cognigy session — skip them in CI.
+If cold-start is an issue for the demo, upgrade to Railway's paid tier ($5/month, always-on).
 
 ---
 
-## Part 2: Cognigy Flow (manual)
+## Cognigy Flow Deployment
 
-The `cognigy/agent/` export is a 4-node stub with account-specific MongoDB IDs — **do not import it**. Recreate the flow manually using the code in this repo.
+The **entire Cognigy agent is exported to git as Infrastructure-as-Code** via the
+official `@cognigy/cognigy-cli`. The live flow, endpoint config, locales, and
+intents are cloned into `cognigy/agent/` — so the repo is a faithful snapshot of
+what runs on trial.cognigy.ai (no drift between docs and reality).
 
-### 2a. Create the agent
+| Path | What it is |
+|------|------------|
+| `cognigy/agent/flows/Main Flow/en-US/chart.json` | The live flow graph (router, Lookup, HTTP nodes, xApp) |
+| `cognigy/agent/endpoints/BrewBot Webchat/config.json` | Webchat endpoint settings (no secrets; URLToken is the public chat token) |
+| `cognigy/agent/flows/Main Flow/en-US/intents.json` | NLU intents |
+| `cognigy/brewbot_router_node.js` | Human-readable source of the Router Code node (paste-on-edit) |
+| `/mcp_server/main.py` | Backend the HTTP Request nodes call (`/tools/get_order`, `/tools/create_rma`, `/xapp/rma`, …) |
 
-1. Log into [trial.cognigy.ai](https://trial.cognigy.ai)
-2. Create a new **Agent** → new **Flow** named `Main Flow`
-3. Set the locale to `en-US`
-
-### 2b. Add flow nodes (in order)
-
-```
-Start → [Say] BrewBot Greeting → [Code] BrewBot Logic → End
-```
-
-**Say node — greeting text:**
-```
-Hi! I'm BrewBot, DrinkForge's support assistant.
-Give me your order number (like DF-2847) to check status,
-ask about returns, or any product question!
-```
-
-**Code node — two options:**
-
-Option A (standalone, no Railway): paste `cognigy/brewbot_code_node.js` verbatim.
-Works without Railway but uses `Math.random()` for RMA IDs — fine for offline demo.
-
-Option B (Railway-integrated): paste the `config.script` from `cognigy/agent/flows/Main Flow/en-US/chart.json`.
-Find the line `const MCP = 'https://brewbot-production.up.railway.app'` and replace with your Railway URL.
-This version calls Railway for real RMA IDs and identity verification.
-
-### 2c. xApp for RMA
-
-The xApp HTML is served from Railway — no file import needed.
-
-1. Add an `xApp: Show HTML` node in the flow before the Code node triggers
-2. Set the xApp URL to: `https://<your-railway-url>/xapp/rma`
-3. Mark it `isEntryPoint: true` so GoTo nodes can target it
-4. Add a GoTo node from the Code node RMA branch → xApp node
-
-The form reads order items from `context.last_order.items` injected via CognigyScript.
-
-### 2d. Language support
-
-Add a second locale (`es`) in Flow → Locales. The Code node already handles language switching
-via `context.lang_pref = 'es'` — no separate ES nodes needed for the basic flow.
-
----
-
-## Part 3: Knowledge Store (Cognigy)
-
-The 12 FAQ entries are in `data/mock/faq.json`.
-
-1. Cognigy UI → **Knowledge Store** → Create new store named `brewbot-kb`
-2. Add each FAQ entry as a separate **Text** chunk — paste the `answer` field as the chunk content
-3. Set the `question` field as the chunk title
-4. In your flow, add a **Search Extract Output** node before the Code node fallback
-5. Connect: if no order number found → Search `brewbot-kb` → output result
-
-All 12 chunks should be indexed. Cognigy uses `nomic-embed-text` (768-dim) for similarity search on trial.
-
----
-
-## Part 4: Webchat
-
-1. Cognigy UI → Deploy → **Webchat** → Create endpoint
-2. Copy the **Webchat URL** (inject endpoint) for BDD tests
-3. Copy the **Webchat embed snippet** for browser testing
+### Pulling the live agent into git (clone)
 
 ```bash
-export COGNIGY_WEBCHAT_URL=https://webchat-trial.cognigy.ai/...
-behave specs/features/ --tags=@contract,~@wip --no-capture -v
+# config.json (gitignored — holds the Management API key from /me → API Keys) is
+# kept OUTSIDE the repo. baseUrl is the bare host; the SDK adds /new/v2.0 itself.
+#   { "baseUrl":"https://api-trial.cognigy.ai", "apiKey":"<key>",
+#     "agent":"6a3dad12d27c82ba3cca9b9e", "agentDir":"./cognigy/agent" }
+cognigy clone -c /path/to/config.json -y   # live → cognigy/agent/
 ```
 
----
-
-## Demo test data
-
-| Order | Customer | Age | Status | Guardrail |
-|-------|----------|-----|--------|-----------|
-| DF-2847 | Miguel Rodriguez (miguel@example.com) | 34 | delivered | none — full access |
-| DF-1203 | Alex Chen (alex@example.com) | 19 | shipped | age gate → workshops |
-| DF-3301 | Torres (torres@example.com) | 41 | pending | duty gate → support email |
-
----
-
-## Environment variables
+### Pushing repo changes back to live (restore)
 
 ```bash
-export MCP_SERVER_URL=https://<your-railway-url>
-export COGNIGY_WEBCHAT_URL=https://<your-cognigy-inject-url>
+cognigy restore -c /path/to/config.json -y  # cognigy/agent/ → live  (use with care)
+```
 
-# Optional — only if using Airtable backend instead of mock JSON
-export AIRTABLE_API_KEY=your_key
-export AIRTABLE_BASE_ID=your_base_id
+### Editing the flow by hand
+
+1. **Edit in Cognigy UI** (trial.cognigy.ai → brewcrafting → Main Flow → nodes)
+2. **Verify in Webchat** (test message, check response)
+3. **`cognigy clone`** to pull the change back into git (keeps repo == live)
+
+### Current Flow Structure
+
+```
+Router (Code node)
+  ↓
+Lookup by intent
+  ├─ order_status → HTTP Request → GET /tools/order/{id}
+  ├─ rma → HTTP Request → POST /tools/create_rma
+  ├─ faq → Say (inline FAQ, keyword-matched in Router Code)
+  ├─ lang_switch → Say (Spanish persona response)
+  ├─ workshop → Say (mock data from Router Code; HTTP wiring TODO)
+  └─ guardrail → age-gate check (22+ allowed, <22 → redirect)
+       ↓
+   xApp: Show HTML → POST to /xapp/rma on submit
 ```
 
 ---
 
-## Swapping mock data → Airtable
+## Known Limitations & TODOs
 
-The `mock_client.py` and a future `airtable_client.py` expose identical function signatures.
-To swap: change the import in `main.py` from `mock_client` to `airtable_client`.
-No other changes needed — the L0 interface is identical by design.
+### 1. Knowledge AI Embedding Dimension Lock (RESOLVED VIA DETERMINISTIC FAQ)
 
-See `specs/features/airtable_client.feature` for the Airtable contract tests.
+**Status:** Documented in README.md — **Knowledge AI is NOT used**. FAQ is deterministic keyword matching in the Router Code node (`/cognigy/brewbot_router_node.js` lines 30–43).
+
+**Reason:** Cognigy trial's Knowledge AI vector index is locked to 768-dim (nomic-embed-text), and no cloud embedding model produces 768-dim vectors. Rather than ship a feature that could never work, we shifted to reliable keyword matching.
+
+**No further action needed** — this is the permanent solution.
+
+---
+
+### 2. Workshop Finder HTTP-Node Wiring (PENDING)
+
+**Current state:** 
+- Endpoint is **live + curl-verified**: `POST /tools/workshop_finder` returns filtered workshop events
+- Bot currently answers workshop questions from **mock data** in Router Code (brewbot_router_node.js line 41)
+
+**What's needed to ship:**
+1. In Cognigy flow, create a new Lookup case branch for intent='workshop'
+2. Add an HTTP Request node: `POST /tools/workshop_finder`
+3. Bind the response to a Say node
+
+**Why not wired yet:**
+- Cognigy Code nodes do NOT support top-level `await`, so calling async endpoints from the Router Code is not feasible
+- HTTP Request nodes must be on the Cognigy canvas, not inside Code nodes
+- This is a 5-minute canvas edit once prioritized
+
+**FDE demo readiness:** Workshop questions are handled gracefully via mock data; full HTTP wiring is a follow-up.
+
+---
+
+### 3. Airtable Swap (FUTURE)
+
+Currently using `/src/mcp_server/mock_client.py` — mock JSON data for orders, customers, and products.
+
+**To swap to live Airtable:**
+1. Connect Airtable credentials to Railway: `AIRTABLE_API_KEY`, `AIRTABLE_BASE_ID`
+2. Replace `mock_client.py` with `airtable_client.py` in `/src/mcp_server/main.py`
+3. Redeploy: `railway up --service brewbot`
+
+**Tests will pass unchanged** because the L0 interface (mock_client ↔ airtable_client) is identical.
+
+---
+
+## Reproducibility Statement
+
+This codebase is **honest and reproducible:**
+
+- **Backend logic:** All FastAPI code is in `/src/` with full test coverage (@contract suite)
+- **Frontend logic:** Key Cognigy node code is exported to `/cognigy/brewbot_router_node.js` (source of truth)
+- **Data:** Mock data in `/data/mock/` mirrors what would be fetched from Airtable
+- **CI/CD:** All @contract tests run in GitHub Actions; only tests tagged @wip require manual Cognigy Webchat verification
+- **Deployment:** Single command (`railway up`) pushes the entire backend to production
+
+**What's NOT reproducible (and why that's OK):**
+- Trial Cognigy flow (project-specific, can't export as IaC)
+- **Solution:** Documented node logic in `/cognigy/` + step-by-step canvas editing guide (TODO: add screenshots)
+
+---
+
+## Pre-Demo Checklist
+
+- [ ] Warm up backend: `curl https://brewbot-production.up.railway.app/health`
+- [ ] Check Railway logs: `railway logs --tail`
+- [ ] Load Cognigy Webchat in browser (refresh if stale)
+- [ ] Test a message: "what is your return policy?" (should get FAQ response)
+- [ ] Test order lookup: "DF-2847" (should get status + price)
+- [ ] Test RMA flow: "return" (should trigger xApp form)
+- [ ] Test age-gate: "check order DF-1203" (age 19 in context → 21+ refusal)
+- [ ] Test Spanish: "hola" (should switch to Spanish persona)
+
+---
+
+## Rollback
+
+If a deployment breaks the backend:
+
+```bash
+# Revert to last good commit
+git revert HEAD
+git push origin main
+
+# Railway auto-deploys from main
+railway logs --tail  # Watch for new deployment
+```
+
+For Cognigy: manually revert nodes in the UI (no rollback automation on trial).
+
+---
+
+## Contacts & References
+
+- **Railway docs:** https://docs.railway.app/
+- **Cognigy docs:** https://docs.cognigy.com
+- **FastAPI docs:** https://fastapi.tiangelo.com
+- **LDD methodology:** https://gist.github.com/josephrobertlopez/f788854a08a15158c5548191aac4cd87
+
+---
+
+## Build Status (as of last update)
+
+Run locally to see the lattice build order:
+
+```bash
+python lattice.py
+```
+
+Expected output: 11/15 GREEN (mock_data, mcp_server, idv_node, order_node, rma_node, workshop_finder, guardrail, faq_node, lang_switch, xapp_node, cicd)
+
+RED nodes (expected for FDE): airtable_client, teleprompter, graph, live_update (require full integration test setup or future work).

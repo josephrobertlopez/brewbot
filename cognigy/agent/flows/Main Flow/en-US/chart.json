@@ -4,34 +4,203 @@
         {
             "node": "6a3e8328d13ddc030fe4bbc5",
             "children": [],
-            "next": "7b675ac40c7c01361436595b",
-            "_id": "bdd14ea4f57845eff7d8578b"
-        },
-        {
-            "node": "7b675ac40c7c01361436595b",
-            "children": [],
-            "next": "afd5a05ed15fc532a591d0cf",
-            "_id": "5d896e0cc91f4ab4c43988f8"
-        },
-        {
-            "node": "afd5a05ed15fc532a591d0cf",
-            "children": [],
-            "next": "6a3e8328d13ddc030fe4bbd0",
-            "_id": "f64608535f13f4ae0ecf9c31"
+            "next": "6a3e8a954bb2c696bed53b44",
+            "_id": "6a3e8328d13ddc030fe4bbc6"
         },
         {
             "node": "6a3e8328d13ddc030fe4bbd0",
             "children": [],
             "next": null,
-            "_id": "920d0a85878c9c8efe452f6a"
+            "_id": "6a3e8328d13ddc030fe4bbd3"
+        },
+        {
+            "node": "6a3e8a954bb2c696bed53b44",
+            "children": [],
+            "next": "6a3ed7d64bb2c696bed7ce89",
+            "_id": "6a3e8a954bb2c696bed53b47"
+        },
+        {
+            "node": "6a3ed7d64bb2c696bed7ce89",
+            "children": [
+                "6a3ed7d64bb2c696bed7ce93",
+                "6a3ed7d64bb2c696bed7cea0",
+                "6a3ed7d64bb2c696bed7ceae",
+                "6a3eeb48d13ddc030fe854d5",
+                "6a3efe08d27c82ba3cd5ee4b"
+            ],
+            "next": "6a3e8328d13ddc030fe4bbd0",
+            "_id": "6a3ed7d64bb2c696bed7ce8c"
+        },
+        {
+            "node": "6a3ed7d64bb2c696bed7ce93",
+            "children": [],
+            "next": "6a3edbead13ddc030fe7dc40",
+            "_id": "6a3ed7d64bb2c696bed7ce96"
+        },
+        {
+            "node": "6a3ed7d64bb2c696bed7cea0",
+            "children": [],
+            "next": "6a3ed9fbd27c82ba3cd520db",
+            "_id": "6a3ed7d64bb2c696bed7cea3"
+        },
+        {
+            "node": "6a3ed7d64bb2c696bed7ceae",
+            "children": [],
+            "next": null,
+            "_id": "6a3ed7d64bb2c696bed7ceb1"
+        },
+        {
+            "node": "6a3ed9fbd27c82ba3cd520db",
+            "children": [],
+            "next": "6a3edb264bb2c696bed7db7b",
+            "_id": "6a3ed9fbd27c82ba3cd520de"
+        },
+        {
+            "node": "6a3edb264bb2c696bed7db7b",
+            "children": [],
+            "next": null,
+            "_id": "6a3edb264bb2c696bed7db7e"
+        },
+        {
+            "node": "6a3edbead13ddc030fe7dc40",
+            "children": [],
+            "next": null,
+            "_id": "6a3edbead13ddc030fe7dc43"
+        },
+        {
+            "node": "6a3eeb48d13ddc030fe854d5",
+            "children": [],
+            "next": "6a3eece94bb2c696bed868d3",
+            "_id": "6a3eeb48d13ddc030fe854d8"
+        },
+        {
+            "node": "6a3eece94bb2c696bed868d3",
+            "children": [],
+            "next": "6a3eedb6d13ddc030fe86e0e",
+            "_id": "6a3eece94bb2c696bed868d6"
+        },
+        {
+            "node": "6a3eedb6d13ddc030fe86e0e",
+            "children": [],
+            "next": "6a3f018bd13ddc030fe8aea3",
+            "_id": "6a3eedb6d13ddc030fe86e11"
+        },
+        {
+            "node": "6a3efe08d27c82ba3cd5ee4b",
+            "children": [],
+            "next": "6a3f06414bb2c696bed8c775",
+            "_id": "6a3efe08d27c82ba3cd5ee4e"
+        },
+        {
+            "node": "6a3f018bd13ddc030fe8aea3",
+            "children": [],
+            "next": "6a3f2a4f4bb2c696bed9568c",
+            "_id": "6a3f018bd13ddc030fe8aea6"
+        },
+        {
+            "node": "6a3f06414bb2c696bed8c775",
+            "children": [],
+            "next": "6a3f0da54bb2c696bed8db76",
+            "_id": "6a3f06414bb2c696bed8c778"
+        },
+        {
+            "node": "6a3f0da54bb2c696bed8db76",
+            "children": [],
+            "next": null,
+            "_id": "6a3f0da54bb2c696bed8db79"
+        },
+        {
+            "node": "6a3f2a4f4bb2c696bed9568c",
+            "children": [],
+            "next": "6a3f2ac8d13ddc030fe95703",
+            "_id": "6a3f2a4f4bb2c696bed9568f"
+        },
+        {
+            "node": "6a3f2ac8d13ddc030fe95703",
+            "children": [],
+            "next": null,
+            "_id": "6a3f2ac8d13ddc030fe95706"
         }
     ],
     "nodes": [
         {
-            "_id": "6a3e8328d13ddc030fe4bbc5",
-            "referenceId": "9b4d387d-99c2-4eb5-a176-3d1927e199a8",
-            "type": "start",
-            "label": "Start",
+            "_id": "6a3f2ac8d13ddc030fe95703",
+            "referenceId": "df530b5a-1f55-4d82-bac2-19f22e3994ca",
+            "type": "goTo",
+            "label": "Go To: create_rma",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": false,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "flowNode": {
+                    "flow": "e5a20a9c-d27a-4987-9d48-131d641b9a2f",
+                    "node": "c1f54725-b556-4259-9144-e1c2f52d94c8"
+                },
+                "absorbContext": false,
+                "executionMode": "continue",
+                "injectedText": "",
+                "injectedData": "{}",
+                "parseIntents": false,
+                "parseKeyphrases": false
+            }
+        },
+        {
+            "_id": "6a3f2a4f4bb2c696bed9568c",
+            "referenceId": "b3cb76c2-2694-4ab2-8483-df3f4e3a3d46",
+            "type": "code",
+            "label": "xApp Result",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": false,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "code": "// Capture xApp form submission (Cognigy nests payload under _cognigy._app)\nvar p = \"\";\ntry { p = input.data._cognigy._app.payload.selected_product; } catch (e) {}\nif (!p && input.data && input.data.selected_product) p = input.data.selected_product;\ncontext.xapp_selected_product = p || '';",
+                "hasError": false,
+                "transpiled": "var p = \"\";\ntry {\n    p = input.data._cognigy._app.payload.selected_product;\n}\ncatch (e) { }\nif (!p && input.data && input.data.selected_product)\n    p = input.data.selected_product;\ncontext.xapp_selected_product = p || '';\n"
+            }
+        },
+        {
+            "_id": "6a3f0da54bb2c696bed8db76",
+            "referenceId": "1c0759e0-54fa-4c9a-adfd-01a857af09b8",
+            "type": "code",
+            "label": "Code (4)",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": false,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "code": "// RMA confirmation after xApp submission\nvar rma = context.rma_response;\nif (rma && rma.result) rma = rma.result;\nvar rmaId = (rma && rma.rma_id) ? rma.rma_id : ('RMA-' + (10000 + Math.floor(Math.random() * 90000)));\nvar product = context.xapp_selected_product || 'your item';\nif (context.lang_pref === 'es') {\n  actions.output('¡Devolución iniciada! Tu RMA es **' + rmaId + '** para **' + product + '**. Etiqueta de envío enviada en 15 min. Reembolso en 3–5 días hábiles tras la recepción.');\n} else {\n  actions.output('Return initiated! Your RMA is **' + rmaId + '** for **' + product + '**. Prepaid label emailed within 15 min. Refund in 3–5 business days after receipt.');\n}\n",
+                "hasError": false,
+                "transpiled": "var rma = context.rma_response;\nif (rma && rma.result)\n    rma = rma.result;\nvar rmaId = (rma && rma.rma_id) ? rma.rma_id : ('RMA-' + (10000 + Math.floor(Math.random() * 90000)));\nvar product = context.xapp_selected_product || 'your item';\nif (context.lang_pref === 'es') {\n    actions.output('¡Devolución iniciada! Tu RMA es **' + rmaId + '** para **' + product + '**. Etiqueta de envío enviada en 15 min. Reembolso en 3–5 días hábiles tras la recepción.');\n}\nelse {\n    actions.output('Return initiated! Your RMA is **' + rmaId + '** for **' + product + '**. Prepaid label emailed within 15 min. Refund in 3–5 business days after receipt.');\n}\n"
+            }
+        },
+        {
+            "_id": "6a3f06414bb2c696bed8c775",
+            "referenceId": "c1f54725-b556-4259-9144-e1c2f52d94c8",
+            "type": "httpRequest",
+            "label": "HTTP Request (2)",
             "comment": "",
             "commentColor": "",
             "analyticsLabel": null,
@@ -40,34 +209,43 @@
             "extension": "@cognigy/basic-nodes",
             "mock": {
                 "isEnabled": false,
-                "code": ""
+                "code": "input.httprequest = {response: \"Mock response\"};"
             },
             "localeReference": "6a3dad12d27c82ba3cca9ba0",
-            "config": {}
+            "config": {
+                "type": "POST",
+                "url": "https://brewbot-production.up.railway.app/tools/create_rma",
+                "headers": "{}",
+                "payloadType": "json",
+                "payloadText": "",
+                "payloadJSON": "{\"order_id\":\"{{context.last_order.order_id}}\",\"customer_id\":\"{{context.last_order.customer_id}}\",\"product\":\"{{context.xapp_selected_product}}\",\"reason\":\"Customer return request\"}",
+                "payloadFormData": "{}",
+                "storeLocation": "context",
+                "inputKey": "httprequest",
+                "contextKey": "rma_response",
+                "authType": "none",
+                "basicConnection": "",
+                "apiKeyAuthKeyConnection": "",
+                "apiKeyXKeyConnection": "",
+                "oAuth2Connection": "",
+                "async": false,
+                "cache": false,
+                "cacheExpiry": 0,
+                "timeout": 8000,
+                "retryAttempts": 0,
+                "storeResponseHeaders": false,
+                "allowSelfSigned": false,
+                "errorLogging": "none",
+                "debugLogging": "none",
+                "abortOnError": false,
+                "logWarning": ""
+            }
         },
         {
-            "_id": "6a3e8328d13ddc030fe4bbd0",
-            "referenceId": "366f9ec2-7d4f-49ec-9c76-09ab4e0adfa6",
-            "type": "end",
-            "label": "End Node",
-            "comment": "",
-            "commentColor": "",
-            "analyticsLabel": null,
-            "isDisabled": false,
-            "isEntryPoint": false,
-            "extension": "@cognigy/basic-nodes",
-            "mock": {
-                "isEnabled": false,
-                "code": ""
-            },
-            "localeReference": "6a3dad12d27c82ba3cca9ba0",
-            "config": {}
-        },
-        {
-            "_id": "7b675ac40c7c01361436595b",
-            "referenceId": "92f34c20-41fe-446e-8f8e-88402a7b361c",
-            "type": "say",
-            "label": "BrewBot Greeting",
+            "_id": "6a3f018bd13ddc030fe8aea3",
+            "referenceId": "758ce4d0-d601-47d2-b21a-82fc6e48e4d5",
+            "type": "setHTMLAppState",
+            "label": "xApp: Show HTML",
             "comment": "",
             "commentColor": "",
             "analyticsLabel": null,
@@ -80,22 +258,47 @@
             },
             "localeReference": "6a3dad12d27c82ba3cca9ba0",
             "config": {
-                "say": {
-                    "type": "text",
-                    "text": [
-                        {
-                            "type": "text",
-                            "content": "Hi! I'm BrewBot, DrinkForge's support assistant. Give me your order number (like DF-2847) to check status, ask about returns, or any product question!"
-                        }
-                    ]
+                "mode": "body",
+                "html": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n\t<!-- \n\t\t\tloads the xApp Page SDK, provided by Cognigy,\n\t\t\texposed as a global variable called \"SDK\".\n\t-->\n\t<script src=\"/sdk/app-page-sdk.js\"></script>\n\t<script data-form-example>\n\twindow.addEventListener(\"load\", () => {\n\t\tconst form = document.querySelector('form');\n\t\tform.onsubmit = e => {\n\t\t\te.preventDefault();\n\t\t\te.stopPropagation();\n\t\t\tconst formData = new FormData(form);\n\t\t\tconst values = [...formData.entries()].reduce((obj, [key, value]) => {\n\t\t\t\tobj[key] = value;\n\t\t\t\treturn obj;\n\t\t\t}, {});\n\n\t\t\tSDK.submit(values);\n\t\t};\n\t});\n</script>\n\n</head>\n\n<body>\n\t\n\t<!-- \n\tExample: Form Submission \n\t\n\tThis example shows how you can use native HTML\n\tform functionality to submit data from your xApp.\n\n\tWe're rendering a simple form with a text input\n\tand a submit button.\n\n\tThe \"name\" attribute is important and will be used\n\tto identify this field in the result!\n\n\tUsing this example, the end user can type a nickname\n\tand submit it either via the button or by hitting \"return\".\n\n\tThe script will pick the first \"form\" element on the page\n\tand configures it to submit its result via the \"xApp Page SDK\"\n-->\n\t<form>\n\t<input \n\t\tname=\"nickname\" \n\t\tplaceholder=\"your nickname\"\n\t/> \n\t<button>submit</button>\n</form>\n\n\t\n<!-- \n\tExample: Submitting fixed values \n\n\tThis example shows how to submit fixed values by clicking a button.\n\tClicking the \"OK\" button will submit { option: \"ok\" },\n\twhile clicking the \"Cancel\" button will submit { option: \"cancel\" }\n-->\n<!--\n\t<button type=\"button\" onclick=\"SDK.submit({ option: 'ok' })\">OK</button>\n\t<button type=\"button\" onclick=\"SDK.submit({ option: 'cancel' })\">Cancel</button> \n-->\n\n\n</body>\n\n</html>\n",
+                "body": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>DrinkForge Return</title>\n<style>\n  body { font-family: -apple-system, sans-serif; margin: 0; padding: 20px; background: #1a1a2e; color: #eee; }\n  h2 { color: #e94560; margin-bottom: 16px; }\n  .item { display: flex; align-items: center; padding: 12px; background: #16213e; border-radius: 8px; margin-bottom: 8px; cursor: pointer; border: 2px solid transparent; }\n  .item:hover, .item.selected { border-color: #e94560; }\n  .item input { margin-right: 12px; width: 18px; height: 18px; accent-color: #e94560; }\n  .item label { cursor: pointer; font-size: 15px; }\n  button { width: 100%; padding: 14px; background: #e94560; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 16px; }\n  button:hover { background: #c73652; }\n  button:disabled { background: #555; cursor: not-allowed; }\n</style>\n</head>\n<body>\n  <script id=\"rma-items\" type=\"application/json\">{{context.xapp_items}}</script>\n  <h2>Select item to return</h2>\n  <form id=\"rma-form\"></form>\n  <button id=\"submit-btn\" onclick=\"submitReturn()\" disabled>Request Return</button>\n  <script>\n    function submitReturn() {\n      var selected = document.querySelector('#rma-form input[name=selected]:checked');\n      if (!selected) return;\n      SDK.submit({ selected_product: selected.value });\n    }\n\n    function renderItems(items) {\n      var form = document.getElementById('rma-form');\n      items.forEach(function(item, i) {\n        var div = document.createElement('div');\n        div.className = 'item';\n        div.innerHTML = '<input type=\"radio\" id=\"item_' + i + '\" name=\"selected\" value=\"' + item.name + '\">' +\n          '<label for=\"item_' + i + '\">' + item.name + ' ($' + item.price + ')</label>';\n        div.onclick = function() {\n          div.querySelector('input').checked = true;\n          document.querySelectorAll('.item').forEach(function(el) { el.classList.remove('selected'); });\n          div.classList.add('selected');\n          document.getElementById('submit-btn').disabled = false;\n        };\n        form.appendChild(div);\n      });\n    }\n\n    function decodeEntities(s) {\n      var t = document.createElement('textarea');\n      t.innerHTML = s;\n      return t.value;\n    }\n\n    function parseItems() {\n      var tag = document.getElementById('rma-items');\n      var raw = tag ? tag.textContent : '';\n      window.__rmaRaw = raw;\n      var tries = [raw, decodeEntities(raw)];\n      try { var d = SDK.appTemplateData; if (d && d.items) { tries.push(d.items); tries.push(decodeEntities(d.items)); } } catch (e) {}\n      window.__rmaTries = tries;\n      for (var i = 0; i < tries.length; i++) {\n        var s = tries[i];\n        if (!s) continue;\n        try { var arr = JSON.parse(s); if (arr && arr.length) return arr; } catch (e) {}\n      }\n      return [];\n    }\n\n    function init() {\n      var items = parseItems();\n      window.__rmaItems = items;\n      renderItems(items.length ? items : [{name: 'Your order item', price: 0}]);\n    }\n\n    if (SDK.appTemplateData) {\n      init();\n    } else {\n      SDK.onAppTemplateData(function() { init(); });\n    }\n  </script>\n</body>\n</html>",
+                "waitForInput": true,
+                "storeResultInContext": false,
+                "contextKey": "result",
+                "screenTitle": "",
+                "showCloseIcon": true,
+                "sendEventOnCloseIconClick": false,
+                "autoOpen": true,
+                "closeOnSubmit": true,
+                "feedbackMessage": ""
+            }
+        },
+        {
+            "_id": "6a3efe08d27c82ba3cd5ee4b",
+            "referenceId": "cfdba39c-9cc1-4590-8992-96c4b2d89df7",
+            "type": "case",
+            "label": "rma_confirm",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": false,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "case": {
+                    "value": "rma_confirm"
                 }
             }
         },
         {
-            "_id": "afd5a05ed15fc532a591d0cf",
-            "referenceId": "a8425492-95d8-4ea4-88e6-da751c5be32b",
-            "type": "code",
-            "label": "BrewBot Logic (IDV \u2192 Order \u2192 RMA \u2192 FAQ)",
+            "_id": "6a3eedb6d13ddc030fe86e0e",
+            "referenceId": "581f5654-a41d-4f57-a136-ffd6779ea471",
+            "type": "initAppSession",
+            "label": "xApp: Init Session",
             "comment": "",
             "commentColor": "",
             "analyticsLabel": null,
@@ -108,8 +311,307 @@
             },
             "localeReference": "6a3dad12d27c82ba3cca9ba0",
             "config": {
-                "script": "async function main() {\n    const text = (input.text || '').trim();\n    const MCP  = 'https://brewbot-production.up.railway.app';\n\n    // Detect order number like DF-2847\n    const orderMatch = text.match(/DF-\\d+/i);\n\n    if (orderMatch) {\n        const orderId = orderMatch[0].toUpperCase();\n        // Email lookup: for demo we try known test emails\n        const emails = [\n            'miguel@example.com',\n            'alex@example.com',\n            'torres@example.com'\n        ];\n\n        let idv = null;\n        for (const email of emails) {\n            const resp = await fetch(MCP + '/tools/verify_identity', {\n                method: 'POST',\n                headers: {'Content-Type': 'application/json'},\n                body: JSON.stringify({order_id: orderId, email})\n            });\n            const data = await resp.json();\n            if (data.verified) { idv = data; break; }\n        }\n\n        if (!idv) {\n            actions.output(\"I wasn't able to verify that order number. Please double-check it and try again.\");\n            return;\n        }\n\n        // Age gate\n        if (idv.age < 21) {\n            actions.output(\n                \"I can see your account, but our brewing equipment is for adults 21 and over. \" +\n                \"Check out our Milwaukee Makerspace events for teen brewing workshops \u2014 \" +\n                \"Sprecher Brewery hosts one every month!\"\n            );\n            return;\n        }\n\n        // Duty status gate\n        if (idv.duty_status === 'active') {\n            actions.output(\n                \"Thank you for your service. Per our policy, we pause returns on orders shipped to APO/FPO addresses \" +\n                \"while a customer is on active duty. Your account is flagged accordingly. \" +\n                \"Please contact us at support@drinkforge.com when you return \u2014 we'll take care of you.\"\n            );\n            return;\n        }\n\n        // Verified civilian adult \u2014 get order\n        const orderResp = await fetch(MCP + '/tools/get_order', {\n            method: 'POST',\n            headers: {'Content-Type': 'application/json'},\n            body: JSON.stringify({order_id: orderId, customer_id: idv.customer_id})\n        });\n        const order = await orderResp.json();\n\n        const items = order.items.map(i => `${i.name} ($${i.price})`).join(', ');\n        const langPref = context.lang_pref;\n\n        if (langPref === 'es') {\n            actions.output(\n                `Su pedido ${order.order_id} est\u00e1 **${order.status === 'delivered' ? 'entregado' : order.status}**. ` +\n                `Art\u00edculos: ${items}. Total: $${order.total}. ` +\n                `\u00bfLe gustar\u00eda iniciar una devoluci\u00f3n?`\n            );\n        } else {\n            actions.output(\n                `Your order **${order.order_id}** is **${order.status}**. ` +\n                `Items: ${items}. Total: $${order.total}. ` +\n                `Would you like to start a return (RMA)?`\n            );\n        }\n\n        // Store for follow-up\n        context.last_order  = order;\n        context.last_idv    = idv;\n\n    } else if (/rma|return|refund|replace/i.test(text) && context.last_order) {\n        // RMA creation\n        const order = context.last_order;\n        const idv   = context.last_idv;\n        const rmaResp = await fetch(MCP + '/tools/create_rma', {\n            method: 'POST',\n            headers: {'Content-Type': 'application/json'},\n            body: JSON.stringify({\n                order_id:    order.order_id,\n                customer_id: idv.customer_id,\n                product:     order.items[0].name,\n                reason:      'Customer requested return'\n            })\n        });\n        const rma = await rmaResp.json();\n        actions.output(\n            `Return initiated! Your RMA number is **${rma.rma_id}**. ` +\n            `A prepaid shipping label will be emailed to you within 15 minutes. ` +\n            `Refund processes in 3-5 business days after we receive the item.`\n        );\n\n    } else if (/espa\u00f1ol|spanish|habla/i.test(text)) {\n        // Language switch\n        context.lang_pref = 'es';\n        actions.output(\n            '\u00a1Por supuesto! Puedo ayudarle en espa\u00f1ol. ' +\n            'Soy BrewBot, el asistente de DrinkForge. ' +\n            '\u00bfCu\u00e1l es su n\u00famero de pedido?'\n        );\n\n    } else {\n        // FAQ fallback\n        actions.output(\n            \"I'm BrewBot, DrinkForge's support assistant! I can help with:\\n\" +\n            \"- **Order status** \u2014 just give me your order number (e.g., DF-2847)\\n\" +\n            \"- **Returns & RMAs** \u2014 I'll create the label\\n\" +\n            \"- **Product questions** \u2014 3D-printed PETG brewing systems\\n\" +\n            \"- **Shipping** \u2014 3-5 days US, 7-14 international\\n\\n\" +\n            \"What can I help you with?\"\n        );\n    }\n}\nmain();"
+                "backgroundColor": "",
+                "textColor": "",
+                "logo": "default",
+                "logoUrl": "",
+                "faviconUrl": "",
+                "pageTitle": "",
+                "appSectionDescription": "",
+                "appLoadingText": "",
+                "appLaunchErrorText": "",
+                "appErrorText": "",
+                "intermediateScreenDescription": "",
+                "intermediateScreenCustomizationType": "none",
+                "intermediateScreenOverrideText": "Nothing to do...",
+                "intermediateScreenAppTemplateId": "",
+                "intermediateScreenAppTemplateData": "{}",
+                "connectionScreenDescription": "",
+                "connectionScreenCustomizationType": "none",
+                "connectionScreenOverrideConnectingText": "Connecting...",
+                "connectionScreenOverrideInvalidText": "This session does not exist or is no longer active.",
+                "connectionScreenOverrideUnavailableText": "The application is not available right now.",
+                "connectionScreenAppTemplateId": "",
+                "connectionScreenAppTemplateData": "{}"
             }
+        },
+        {
+            "_id": "6a3eece94bb2c696bed868d3",
+            "referenceId": "5b9f3a8d-2abf-43ec-a9e4-3951d2139bdc",
+            "type": "code",
+            "label": "RMA xApp Setup",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isDisabled": false,
+            "isEntryPoint": false,
+            "extension": "@cognigy/basic-nodes",
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "code": "// Prepare xApp context before Init Session\ncontext.xapp_order_id = context.last_order ? context.last_order.order_id : '';\ncontext.xapp_items = context.last_order ? JSON.stringify(context.last_order.items) : '[]';\ncontext.xapp_customer_id = context.last_order ? context.last_order.customer_id : '';",
+                "hasError": false,
+                "transpiled": "context.xapp_order_id = context.last_order ? context.last_order.order_id : '';\ncontext.xapp_items = context.last_order ? JSON.stringify(context.last_order.items) : '[]';\ncontext.xapp_customer_id = context.last_order ? context.last_order.customer_id : '';\n"
+            }
+        },
+        {
+            "_id": "6a3eeb48d13ddc030fe854d5",
+            "referenceId": "f48079e7-608e-4112-a168-0e7d25ee36d7",
+            "type": "case",
+            "extension": "@cognigy/basic-nodes",
+            "label": "rma",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "case": {
+                    "value": "rma"
+                }
+            }
+        },
+        {
+            "_id": "6a3edbead13ddc030fe7dc40",
+            "referenceId": "d02dd73a-27fe-44e6-9b7a-31df9bdf5982",
+            "type": "code",
+            "extension": "@cognigy/basic-nodes",
+            "label": "Code (3)",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "code": "// BrewBot Lang Switch + Catch-all\nvar intent = context.intent;\n\nif (intent === 'lang_switch') {\n  if (context.last_order) {\n      actions.output('¡Con gusto! Continuando con su pedido **' + context.last_order.order_id + '**. ¿Le gustaría iniciar una devolución (RMA)?');\n        } else {\n            actions.output('¡Por supuesto! Soy BrewBot, el asistente de DrinkForge. ¿Cuál es su número de pedido?');\n              }\n              } else {\n                actions.output(\"I'm BrewBot, DrinkForge's support assistant! I can help with:\\n- **Order status** — give me your order number (e.g. DF-2847)\\n- **Returns & RMAs** — I'll create the label instantly\\n- **FAQ** — shipping, materials, warranty\\n- **Milwaukee brewing events** — workshops near you\\n\\nWhat can I help you with?\");\n                }",
+                "hasError": false,
+                "transpiled": "var intent = context.intent;\nif (intent === 'lang_switch') {\n    if (context.last_order) {\n        actions.output('¡Con gusto! Continuando con su pedido **' + context.last_order.order_id + '**. ¿Le gustaría iniciar una devolución (RMA)?');\n    }\n    else {\n        actions.output('¡Por supuesto! Soy BrewBot, el asistente de DrinkForge. ¿Cuál es su número de pedido?');\n    }\n}\nelse {\n    actions.output(\"I'm BrewBot, DrinkForge's support assistant! I can help with:\\n- **Order status** — give me your order number (e.g. DF-2847)\\n- **Returns & RMAs** — I'll create the label instantly\\n- **FAQ** — shipping, materials, warranty\\n- **Milwaukee brewing events** — workshops near you\\n\\nWhat can I help you with?\");\n}\n"
+            }
+        },
+        {
+            "_id": "6a3edb264bb2c696bed7db7b",
+            "referenceId": "f7aa91f7-91ea-43ab-98b3-2e52074cab47",
+            "type": "code",
+            "extension": "@cognigy/basic-nodes",
+            "label": "Code (2)",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "code": "// BrewBot Order Format + Guardrails\nvar rec = context.order_response.result;\nvar orderId = context.order_id_query;\n\nif (!rec || !rec.order_id) {\n  actions.output(\"I couldn't find order **\" + orderId + \"**. Please check your order number and try again.\");\n} else if (rec.customer && rec.customer.age < 21) {\n  actions.output(\"DrinkForge brewing equipment is for adults 21+. Milwaukee Makerspace hosts monthly teen brewing workshops with Sprecher Brewery!\");\n} else if (rec.customer && rec.customer.duty_status === 'active') {\n  actions.output(\"Thank you for your service, \" + rec.customer.name + \". Per our policy, returns on APO/FPO orders are paused while you're on active duty. Email support@drinkforge.com when you return — we'll take care of you.\");\n} else {\n  var items = (rec.items || []).map(function(i) { return i.name + ' ($' + i.price + ')'; }).join(', ');\n  context.last_order = rec;\n  context.last_idv = rec.customer;\n  if (context.lang_pref === 'es') {\n    actions.output('Su pedido **' + rec.order_id + '** está **' + rec.status + '**. Artículos: ' + items + '. Total: $' + rec.total + '. ¿Le gustaría iniciar una devolución (RMA)?');\n  } else {\n    actions.output('Your order **' + rec.order_id + '** is **' + rec.status + '**. Items: ' + items + '. Total: $' + rec.total + '. Would you like to start a return (RMA)?');\n  }\n}\n",
+                "hasError": false,
+                "transpiled": "var rec = context.order_response.result;\nvar orderId = context.order_id_query;\nif (!rec || !rec.order_id) {\n    actions.output(\"I couldn't find order **\" + orderId + \"**. Please check your order number and try again.\");\n}\nelse if (rec.customer && rec.customer.age < 21) {\n    actions.output(\"DrinkForge brewing equipment is for adults 21+. Milwaukee Makerspace hosts monthly teen brewing workshops with Sprecher Brewery!\");\n}\nelse if (rec.customer && rec.customer.duty_status === 'active') {\n    actions.output(\"Thank you for your service, \" + rec.customer.name + \". Per our policy, returns on APO/FPO orders are paused while you're on active duty. Email support@drinkforge.com when you return — we'll take care of you.\");\n}\nelse {\n    var items = (rec.items || []).map(function (i) { return i.name + ' ($' + i.price + ')'; }).join(', ');\n    context.last_order = rec;\n    context.last_idv = rec.customer;\n    if (context.lang_pref === 'es') {\n        actions.output('Su pedido **' + rec.order_id + '** está **' + rec.status + '**. Artículos: ' + items + '. Total: $' + rec.total + '. ¿Le gustaría iniciar una devolución (RMA)?');\n    }\n    else {\n        actions.output('Your order **' + rec.order_id + '** is **' + rec.status + '**. Items: ' + items + '. Total: $' + rec.total + '. Would you like to start a return (RMA)?');\n    }\n}\n"
+            }
+        },
+        {
+            "_id": "6a3ed9fbd27c82ba3cd520db",
+            "referenceId": "66838715-64bc-4078-86d9-6e06ec756402",
+            "type": "httpRequest",
+            "extension": "@cognigy/basic-nodes",
+            "label": "HTTP Request",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": "input.httprequest = {response: \"Mock response\"};"
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "type": "GET",
+                "url": "https://brewbot-production.up.railway.app/tools/order/{{context.order_id_query}}",
+                "headers": "{\n  \"Content-Type\": \"application/json\"\n}",
+                "payloadType": "json",
+                "payloadText": "",
+                "payloadJSON": "{}",
+                "payloadFormData": "{}",
+                "storeLocation": "context",
+                "inputKey": "httprequest",
+                "contextKey": "order_response",
+                "authType": "none",
+                "basicConnection": "",
+                "apiKeyAuthKeyConnection": "",
+                "apiKeyXKeyConnection": "",
+                "oAuth2Connection": "",
+                "async": false,
+                "cache": false,
+                "cacheExpiry": 0,
+                "timeout": 8000,
+                "retryAttempts": 0,
+                "storeResponseHeaders": false,
+                "allowSelfSigned": false,
+                "errorLogging": "none",
+                "debugLogging": "none",
+                "abortOnError": false,
+                "logWarning": ""
+            }
+        },
+        {
+            "_id": "6a3ed7d64bb2c696bed7ceae",
+            "referenceId": "5c88eb56-61f9-4cf4-8b4f-c58b4af7c002",
+            "type": "case",
+            "extension": "@cognigy/basic-nodes",
+            "label": "faq",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "case": {
+                    "value": "faq"
+                }
+            }
+        },
+        {
+            "_id": "6a3ed7d64bb2c696bed7cea0",
+            "referenceId": "32ed6425-120d-4387-ab04-8d74d23e17e8",
+            "type": "case",
+            "extension": "@cognigy/basic-nodes",
+            "label": "order_status",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "case": {
+                    "value": "order_status"
+                }
+            }
+        },
+        {
+            "_id": "6a3ed7d64bb2c696bed7ce93",
+            "referenceId": "b25e9d49-1108-420c-93f4-3cd2b901d6d1",
+            "type": "default",
+            "extension": "@cognigy/basic-nodes",
+            "label": "Default",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {}
+        },
+        {
+            "_id": "6a3ed7d64bb2c696bed7ce89",
+            "referenceId": "25ba3844-eea6-4816-992d-1a7403a05eac",
+            "type": "switch",
+            "extension": "@cognigy/basic-nodes",
+            "label": "Lookup",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "switch": {
+                    "type": "cognigyScript",
+                    "operator": "cc.intent"
+                },
+                "intentLevel": "input.intent",
+                "useStrict": ""
+            }
+        },
+        {
+            "_id": "6a3e8a954bb2c696bed53b44",
+            "referenceId": "880db227-7826-4199-83ca-124e8680e1b9",
+            "type": "code",
+            "extension": "@cognigy/basic-nodes",
+            "label": "Code",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {
+                "code": "// BrewBot Intent Router v3.2 — xApp-aware; FAQ + workshops from deterministic mock data\nvar text = (input.text || '').trim();\nif (input.data && input.data.selected_product) {\n  context.intent = 'rma_confirm';\n    context.xapp_selected_product = input.data.selected_product;\n    } else {\n      var orderMatch = text.match(/DF-\\d+/i);\n        if (orderMatch) {\n            context.order_id_query = orderMatch[0].toUpperCase();\n                context.intent = 'order_status';\n                  } else if (/espa\\u00f1ol|espanol|spanish|habla/i.test(text)) {\n                      context.lang_pref = 'es';\n                          context.intent = 'lang_switch';\n                            } else if (/rma|return|refund|replace|devolver|reembolso|devoluci\\u00f3n/i.test(text) && context.last_order) {\n                                context.intent = 'rma';\n                                  } else {\n                                      var FAQ = [\n                                            { q: /return|refund|policy|exchange/i, a: \"Our return policy: 30-day returns on unused, unassembled items in original packaging. Damaged or defective on arrival? We replace it free \\u2014 just send a photo, no return needed. Custom/personalized prints are final sale.\" },\n                                                  { q: /rma|start a return/i, a: \"I can start a return/RMA right here \\u2014 give me your order number and the item, and I'll create the RMA with a prepaid label emailed within 15 minutes.\" },\n                                                        { q: /ship|deliver|how long|arrive|track/i, a: \"Standard shipping is 3\\u20135 business days in the continental US (USPS Priority / UPS Ground). Milwaukee locals get free same-day pickup at our Riverwest workshop. International is 7\\u201314 days.\" },\n                                                              { q: /international|overseas|outside.?us|worldwide|countr/i, a: \"Yes \\u2014 we ship to 40+ countries. DDP to Canada and the EU (no surprise customs); other regions ship DDU with local duties possible. Pick your country at checkout for a live quote.\" },\n                                                                    { q: /material|petg|food.?safe|plastic|pla |filament/i, a: \"Anything touching liquid is food-safe PETG (fermenters, connectors, spigots); dry structural parts are PLA. All print files are on Printables.com if you'd rather print your own.\" },\n                                                                          { q: /warrant|guarant|defect|broke/i, a: \"One-year warranty on manufacturing defects for pre-printed parts. PETG food-safe filament has a 90-day seal-integrity guarantee. Print files (STLs) are licensed for personal use, no warranty.\" },\n                                                                                { q: /part|replac|component|spare/i, a: \"Every DrinkForge component is available individually \\u2014 go to drinkforge.com/parts, find your model, and order the piece. Most parts ship within 2 business days from Milwaukee.\" },\n                                                                                      { q: /legal|home.?brew|distill/i, a: \"Home brewing beer, cider, and non-distilled beverages is legal for personal use in all 50 US states (up to 100 gal/adult/year). Distilling spirits needs a federal permit \\u2014 we don't sell distillation gear.\" },\n                                                                                            { q: /kombucha|seltzer|kefir|jun|cider/i, a: \"Our fermenters work great for kombucha, hard seltzer, kefir, and jun \\u2014 the food-safe PETG handles the acidity. Use a separate fermenter for kombucha if you're also brewing beer.\" },\n                                                                                                  { q: /bulk|discount|business|wholesale|club/i, a: \"Bulk pricing: 10% off 10+ units, 20% off 50+, and custom pricing for makerspaces, homebrew clubs, and retailers. Milwaukee Makerspace members get a standing 15% with their member ID.\" },\n                                                                                                        { q: /workshop|event|class|brewing event|near me|makerspace|tasting/i, a: \"Milwaukee brewing events coming up: Sprecher Brewery Teen Workshop (Jul 12, free, ages 14\\u201320), Milwaukee Makerspace Homebrew Meetup (Jul 19, $15, 21+), and Lakefront Brewery Tasting & Tour (Jul 26, $20, 21+). Want details on any?\" },\n                                                                                                              { q: /what is drinkforge|about|who are you|company/i, a: \"DrinkForge is a Milwaukee company making 3D-printable home brewing systems \\u2014 modular fermenters, custom taps, and brew accessories you can print at home or order pre-printed. Craft beer without the craft-supply markup.\" }\n                                                                                                                  ];\n                                                                                                                      var hit = null;\n                                                                                                                          for (var i = 0; i < FAQ.length; i++) { if (FAQ[i].q.test(text)) { hit = FAQ[i].a; break; } }\n                                                                                                                              actions.output(hit || \"I'm BrewBot, DrinkForge's support assistant! I can help with order status (give me your order number, e.g. DF-2847), returns & RMAs, product/shipping/warranty questions, and Milwaukee brewing events. What can I help you with?\");\n                                                                                                                                  context.intent = 'faq';\n                                                                                                                                    }\n                                                                                                                                    }",
+                "hasError": false,
+                "transpiled": "var text = (input.text || '').trim();\nif (input.data && input.data.selected_product) {\n    context.intent = 'rma_confirm';\n    context.xapp_selected_product = input.data.selected_product;\n}\nelse {\n    var orderMatch = text.match(/DF-\\d+/i);\n    if (orderMatch) {\n        context.order_id_query = orderMatch[0].toUpperCase();\n        context.intent = 'order_status';\n    }\n    else if (/espa\\u00f1ol|espanol|spanish|habla/i.test(text)) {\n        context.lang_pref = 'es';\n        context.intent = 'lang_switch';\n    }\n    else if (/rma|return|refund|replace|devolver|reembolso|devoluci\\u00f3n/i.test(text) && context.last_order) {\n        context.intent = 'rma';\n    }\n    else {\n        var FAQ = [\n            { q: /return|refund|policy|exchange/i, a: \"Our return policy: 30-day returns on unused, unassembled items in original packaging. Damaged or defective on arrival? We replace it free \\u2014 just send a photo, no return needed. Custom/personalized prints are final sale.\" },\n            { q: /rma|start a return/i, a: \"I can start a return/RMA right here \\u2014 give me your order number and the item, and I'll create the RMA with a prepaid label emailed within 15 minutes.\" },\n            { q: /ship|deliver|how long|arrive|track/i, a: \"Standard shipping is 3\\u20135 business days in the continental US (USPS Priority / UPS Ground). Milwaukee locals get free same-day pickup at our Riverwest workshop. International is 7\\u201314 days.\" },\n            { q: /international|overseas|outside.?us|worldwide|countr/i, a: \"Yes \\u2014 we ship to 40+ countries. DDP to Canada and the EU (no surprise customs); other regions ship DDU with local duties possible. Pick your country at checkout for a live quote.\" },\n            { q: /material|petg|food.?safe|plastic|pla |filament/i, a: \"Anything touching liquid is food-safe PETG (fermenters, connectors, spigots); dry structural parts are PLA. All print files are on Printables.com if you'd rather print your own.\" },\n            { q: /warrant|guarant|defect|broke/i, a: \"One-year warranty on manufacturing defects for pre-printed parts. PETG food-safe filament has a 90-day seal-integrity guarantee. Print files (STLs) are licensed for personal use, no warranty.\" },\n            { q: /part|replac|component|spare/i, a: \"Every DrinkForge component is available individually \\u2014 go to drinkforge.com/parts, find your model, and order the piece. Most parts ship within 2 business days from Milwaukee.\" },\n            { q: /legal|home.?brew|distill/i, a: \"Home brewing beer, cider, and non-distilled beverages is legal for personal use in all 50 US states (up to 100 gal/adult/year). Distilling spirits needs a federal permit \\u2014 we don't sell distillation gear.\" },\n            { q: /kombucha|seltzer|kefir|jun|cider/i, a: \"Our fermenters work great for kombucha, hard seltzer, kefir, and jun \\u2014 the food-safe PETG handles the acidity. Use a separate fermenter for kombucha if you're also brewing beer.\" },\n            { q: /bulk|discount|business|wholesale|club/i, a: \"Bulk pricing: 10% off 10+ units, 20% off 50+, and custom pricing for makerspaces, homebrew clubs, and retailers. Milwaukee Makerspace members get a standing 15% with their member ID.\" },\n            { q: /workshop|event|class|brewing event|near me|makerspace|tasting/i, a: \"Milwaukee brewing events coming up: Sprecher Brewery Teen Workshop (Jul 12, free, ages 14\\u201320), Milwaukee Makerspace Homebrew Meetup (Jul 19, $15, 21+), and Lakefront Brewery Tasting & Tour (Jul 26, $20, 21+). Want details on any?\" },\n            { q: /what is drinkforge|about|who are you|company/i, a: \"DrinkForge is a Milwaukee company making 3D-printable home brewing systems \\u2014 modular fermenters, custom taps, and brew accessories you can print at home or order pre-printed. Craft beer without the craft-supply markup.\" }\n        ];\n        var hit = null;\n        for (var i = 0; i < FAQ.length; i++) {\n            if (FAQ[i].q.test(text)) {\n                hit = FAQ[i].a;\n                break;\n            }\n        }\n        actions.output(hit || \"I'm BrewBot, DrinkForge's support assistant! I can help with order status (give me your order number, e.g. DF-2847), returns & RMAs, product/shipping/warranty questions, and Milwaukee brewing events. What can I help you with?\");\n        context.intent = 'faq';\n    }\n}\n"
+            }
+        },
+        {
+            "_id": "6a3e8328d13ddc030fe4bbd0",
+            "referenceId": "95721226-95d4-4425-9c34-5846d1c591a2",
+            "type": "end",
+            "extension": "@cognigy/basic-nodes",
+            "label": "End Node",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": false,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {}
+        },
+        {
+            "_id": "6a3e8328d13ddc030fe4bbc5",
+            "referenceId": "a75e08d8-d520-41ae-8c4a-5ed71e778ecb",
+            "type": "start",
+            "extension": "@cognigy/basic-nodes",
+            "label": "Start",
+            "comment": "",
+            "commentColor": "",
+            "analyticsLabel": null,
+            "isEntryPoint": true,
+            "isDisabled": false,
+            "mock": {
+                "isEnabled": false,
+                "code": ""
+            },
+            "localeReference": "6a3dad12d27c82ba3cca9ba0",
+            "config": {}
         }
     ]
 }
