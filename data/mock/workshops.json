@@ -28,5 +28,15 @@
     "min_age": 21,
     "max_age": null,
     "url": "lakefrontbrewery.com"
+  },
+  {
+    "name": "DEMO LIVE-UPDATE: Brenner Brewing Craft Seminar",
+    "date": "2026-08-02",
+    "time": "3:00pm",
+    "location": "Brenner Brewing Co., 706 S 5th St, Milwaukee",
+    "price": "$10",
+    "min_age": 21,
+    "max_age": null,
+    "url": "brennerbrewing.com"
   }
 ]
