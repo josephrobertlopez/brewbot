@@ -1,0 +1,89 @@
+name: Dev dry-run
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  docker-build:
+    name: Docker build validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build --no-cache -t brewbot-ci:${{ github.sha }} .
+
+      - name: Smoke — container starts and /health responds
+        run: |
+          docker run -d --name brewbot-ci -p 8000:8000 brewbot-ci:${{ github.sha }}
+          sleep 5
+          curl -f http://localhost:8000/health
+          docker rm -f brewbot-ci
+
+  cognigy-dryrun:
+    name: Cognigy bootstrap dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Write mock cog-config (fake key — dry-run never calls the API)
+        run: |
+          cat > /tmp/cog-config-dryrun.json << 'EOF'
+          {
+            "baseUrl": "https://api-trial.cognigy.ai",
+            "apiKey": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "agent": "6a3dad12d27c82ba3cca9b9e",
+            "agentDir": "./cognigy/agent",
+            "playbookTimeoutSeconds": 60
+          }
+          EOF
+
+      - name: cognigy_bootstrap.py --dry-run
+        run: |
+          python scripts/cognigy_bootstrap.py \
+            --config /tmp/cog-config-dryrun.json \
+            --dry-run 2>&1 | tee bootstrap-dryrun.log
+
+      - name: Verify dry-run output — node count
+        run: |
+          COUNT=$(grep -c "^  " bootstrap-dryrun.log || true)
+          echo "Dry-run logged $COUNT node operations"
+          grep -E "PATCH|CREATE|WIRE_NEXT|MOVE" bootstrap-dryrun.log | head -20
+
+      - name: Upload dry-run log
+        uses: actions/upload-artifact@v4
+        with:
+          name: cognigy-dryrun-log
+          path: bootstrap-dryrun.log
+          retention-days: 3
+
+  railway-dryrun:
+    name: Railway deploy dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate railway.toml
+        run: |
+          if [ ! -f railway.toml ]; then
+            echo "railway.toml missing" && exit 1
+          fi
+          echo "railway.toml present:"
+          cat railway.toml
+
+      - name: Validate Dockerfile exists and has EXPOSE / CMD
+        run: |
+          grep -q "EXPOSE\|CMD\|ENTRYPOINT" Dockerfile || \
+            (echo "Dockerfile missing EXPOSE/CMD" && exit 1)
+          echo "Dockerfile OK"
+          cat Dockerfile

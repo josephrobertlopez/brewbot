@@ -20,16 +20,73 @@ jobs:
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "::notice::RAILWAY_TOKEN not configured — skipping auto-deploy. Deploy manually with 'railway up --service brewbot'."
           fi
+
       - uses: actions/checkout@v4
         if: steps.guard.outputs.enabled == 'true'
+
       - name: Install Railway CLI
         if: steps.guard.outputs.enabled == 'true'
         run: npm install -g @railway/cli
+
       - name: Deploy
         if: steps.guard.outputs.enabled == 'true'
         run: railway up --service brewbot --detach
-      - name: Health check
+
+      - name: Wait for Railway to stabilise
+        if: steps.guard.outputs.enabled == 'true'
+        run: sleep 20
+
+      - name: Smoke — /health
+        if: steps.guard.outputs.enabled == 'true'
+        run: curl -f "$MCP_SERVER_URL/health"
+
+      - name: Smoke — order lookup (DF-2847)
         if: steps.guard.outputs.enabled == 'true'
         run: |
-          sleep 15
-          curl -f "$MCP_SERVER_URL/health"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$MCP_SERVER_URL/tools/get_order" \
+            -H "Content-Type: application/json" \
+            -d '{"order_id":"DF-2847","customer_id":"cust-001"}')
+          [ "$STATUS" = "200" ] || (echo "get_order returned $STATUS" && exit 1)
+
+      - name: Smoke — workshop finder
+        if: steps.guard.outputs.enabled == 'true'
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$MCP_SERVER_URL/tools/workshop_finder" \
+            -H "Content-Type: application/json" \
+            -d '{"customer_age":25}')
+          [ "$STATUS" = "200" ] || (echo "workshop_finder returned $STATUS" && exit 1)
+
+      - name: Smoke — create RMA (POST)
+        if: steps.guard.outputs.enabled == 'true'
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$MCP_SERVER_URL/tools/create_rma" \
+            -H "Content-Type: application/json" \
+            -d '{"order_id":"DF-2847","customer_id":"cust-001","item_name":"Auto-Siphon Kit","reason":"defective"}')
+          [ "$STATUS" = "200" ] || (echo "create_rma returned $STATUS" && exit 1)
+
+      - name: Smoke — verify identity
+        if: steps.guard.outputs.enabled == 'true'
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$MCP_SERVER_URL/tools/verify_identity" \
+            -H "Content-Type: application/json" \
+            -d '{"customer_id":"cust-001"}')
+          [ "$STATUS" = "200" ] || (echo "verify_identity returned $STATUS" && exit 1)
+
+      - name: Deploy summary
+        if: steps.guard.outputs.enabled == 'true'
+        run: |
+          echo "## Deploy Summary" >> $GITHUB_STEP_SUMMARY
+          echo "| Endpoint | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|" >> $GITHUB_STEP_SUMMARY
+          for EP in health "tools/get_order" "tools/workshop_finder" "tools/create_rma" "tools/verify_identity"; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$MCP_SERVER_URL/$EP" \
+              -H "Content-Type: application/json" -d '{}' 2>/dev/null || echo "err")
+            ICON=$([[ "$STATUS" == "200" || "$STATUS" == "422" ]] && echo "✅" || echo "❌")
+            echo "| \`/$EP\` | $ICON $STATUS |" >> $GITHUB_STEP_SUMMARY
+          done
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Commit: \`${{ github.sha }}\`" >> $GITHUB_STEP_SUMMARY

@@ -10,15 +10,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Install dependencies
         run: pip install -e ".[dev]"
+
       - name: Lint
         run: ruff check src/
-      - name: Unit tests
-        run: pytest tests/ -v
+
+      - name: SAST — bandit
+        run: bandit -r src/ -ll -q
+
+      - name: Security — pip-audit
+        run: |
+          pip install pip-audit
+          pip-audit --desc
+
+      - name: Unit tests + coverage
+        run: |
+          pytest tests/ -v \
+            --cov=src --cov-report=term-missing --cov-report=xml \
+            --cov-fail-under=60
+        env:
+          MCP_SERVER_URL: ${{ secrets.MCP_SERVER_URL || 'http://localhost:8000' }}
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          retention-days: 7
+
       - name: BDD contracts — full suite
         env:
           MCP_SERVER_URL: ${{ secrets.MCP_SERVER_URL }}
@@ -26,3 +51,18 @@ jobs:
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
           COGNIGY_WEBCHAT_URL: ${{ secrets.COGNIGY_WEBCHAT_URL }}
         run: behave specs/features/ --tags=@contract,~@wip --no-capture
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          echo "## Coverage" >> $GITHUB_STEP_SUMMARY
+          python -c "
+          import xml.etree.ElementTree as ET, sys
+          try:
+              tree = ET.parse('coverage.xml')
+              cov = float(tree.getroot().attrib['line-rate']) * 100
+              print(f'**{cov:.1f}%** line coverage', file=open('/dev/stdout','a'))
+              print(f'coverage: {cov:.1f}%')
+          except Exception as e:
+              print(f'Could not parse coverage.xml: {e}')
+          " >> $GITHUB_STEP_SUMMARY
