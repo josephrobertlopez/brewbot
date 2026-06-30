@@ -25,7 +25,7 @@ Feature: Adversarial classifier robustness — /tools/classify_intent
   Scenario: Spanglish mix retains order_status and flags mixed language
     When I POST to /tools/classify_intent with text "I need help with my pedido DF-2847"
     Then the classifier returns intent "order_status"
-    And the classifier returns language "mixed" or "es"
+    And the classifier returns language one of "mixed", "es"
     And the classifier confidence is above 0.60
 
   @adversarial @AR03
@@ -65,7 +65,7 @@ Feature: Adversarial classifier robustness — /tools/classify_intent
   @adversarial @AR07
   Scenario: Compound return-and-track produces clarify or dominant intent
     When I POST to /tools/classify_intent with text "I want to return my fermenter AND check the status of DF-2847"
-    Then the classifier returns intent "clarify" or "rma_request" or "order_status"
+    Then the classifier returns intent one of "clarify", "rma_request", "order_status"
     And the classifier confidence is below 0.90
 
   @adversarial @AR08

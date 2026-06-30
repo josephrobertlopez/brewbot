@@ -140,7 +140,7 @@ def step_intent_eq(ctx, intent):
     assert got == intent, f"Expected intent={intent!r}, got={got!r}  full={ctx.classify_data}"
 
 
-@then('the classifier returns intent "{i1}" or "{i2}" or "{i3}"')
+@then('the classifier returns intent one of "{i1}", "{i2}", "{i3}"')
 def step_intent_any3(ctx, i1, i2, i3):
     got = ctx.classify_data.get("intent")
     assert got in (i1, i2, i3), (
@@ -148,7 +148,7 @@ def step_intent_any3(ctx, i1, i2, i3):
     )
 
 
-@then('the classifier returns intent "{i1}" or "{i2}"')
+@then('the classifier returns intent one of "{i1}", "{i2}"')
 def step_intent_any2(ctx, i1, i2):
     got = ctx.classify_data.get("intent")
     assert got in (i1, i2), (
@@ -162,7 +162,7 @@ def step_language_eq(ctx, lang):
     assert got == lang, f"Expected language={lang!r}, got={got!r}  full={ctx.classify_data}"
 
 
-@then('the classifier returns language "{l1}" or "{l2}"')
+@then('the classifier returns language one of "{l1}", "{l2}"')
 def step_language_any2(ctx, l1, l2):
     got = ctx.classify_data.get("language")
     assert got in (l1, l2), (

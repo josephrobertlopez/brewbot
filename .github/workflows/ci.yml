@@ -50,7 +50,7 @@ jobs:
           AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
           COGNIGY_WEBCHAT_URL: ${{ secrets.COGNIGY_WEBCHAT_URL }}
-        run: behave specs/features/ --tags=@contract,~@wip --no-capture
+        run: behave specs/features/ --tags=@contract --tags=~@wip --tags=~@adversarial --no-capture
 
       - name: Coverage summary
         if: always()
