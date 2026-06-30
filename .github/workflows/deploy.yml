@@ -10,6 +10,7 @@ jobs:
     env:
       RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
       MCP_SERVER_URL: ${{ secrets.MCP_SERVER_URL }}
+      COGNIGY_API_KEY: ${{ secrets.COGNIGY_API_KEY }}
     steps:
       - name: Check deploy token
         id: guard
@@ -35,6 +36,23 @@ jobs:
       - name: Wait for Railway to stabilise
         if: steps.guard.outputs.enabled == 'true'
         run: sleep 20
+
+      - name: Cognigy restore — sync flow chart
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          COGNIGY_API_KEY: ${{ secrets.COGNIGY_API_KEY }}
+        run: |
+          npm install -g @cognigy/cli
+          cat > /tmp/cog-config.json << EOF
+          {
+            "baseUrl": "https://api-trial.cognigy.ai",
+            "apiKey": "$COGNIGY_API_KEY",
+            "agent": "6a3dad12d27c82ba3cca9b9e",
+            "agentDir": "./cognigy/agent",
+            "playbookTimeoutSeconds": 60
+          }
+          EOF
+          cognigy restore -c /tmp/cog-config.json -y
 
       - name: Smoke — /health
         if: steps.guard.outputs.enabled == 'true'
@@ -64,7 +82,7 @@ jobs:
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
             "$MCP_SERVER_URL/tools/create_rma" \
             -H "Content-Type: application/json" \
-            -d '{"order_id":"DF-2847","customer_id":"cust-001","item_name":"Auto-Siphon Kit","reason":"defective"}')
+            -d '{"order_id":"DF-2847","customer_id":"cust-001","product":"Auto-Siphon Kit","reason":"defective"}')
           [ "$STATUS" = "200" ] || (echo "create_rma returned $STATUS" && exit 1)
 
       - name: Smoke — verify identity
@@ -73,7 +91,7 @@ jobs:
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
             "$MCP_SERVER_URL/tools/verify_identity" \
             -H "Content-Type: application/json" \
-            -d '{"customer_id":"cust-001"}')
+            -d '{"order_id":"DF-2847","email":"test@drinkforge.com"}')
           [ "$STATUS" = "200" ] || (echo "verify_identity returned $STATUS" && exit 1)
 
       - name: Deploy summary

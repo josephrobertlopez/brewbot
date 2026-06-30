@@ -1,0 +1,12 @@
+{
+  "flowNode": {
+    "flow": "e5a20a9c-d27a-4987-9d48-131d641b9a2f",
+    "node": "c1f54725-b556-4259-9144-e1c2f52d94c8"
+  },
+  "absorbContext": false,
+  "executionMode": "continue",
+  "injectedText": "",
+  "injectedData": "{}",
+  "parseIntents": false,
+  "parseKeyphrases": false
+}

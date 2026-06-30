@@ -1,0 +1,12 @@
+{
+  "type": "POST",
+  "url": "https://brewbot-production.up.railway.app/tools/create_rma",
+  "headers": "{}",
+  "payloadType": "json",
+  "payloadJSON": "{\"order_id\":\"{{context.last_order.order_id}}\",\"customer_id\":\"{{context.last_order.customer_id}}\",\"product\":\"{{context.xapp_selected_product}}\",\"reason\":\"Customer return request\"}",
+  "storeLocation": "context",
+  "contextKey": "rma_response",
+  "authType": "none",
+  "async": false,
+  "timeout": 8000
+}

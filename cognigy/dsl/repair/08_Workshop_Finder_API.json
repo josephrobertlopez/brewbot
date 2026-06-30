@@ -1,0 +1,12 @@
+{
+  "type": "POST",
+  "url": "https://brewbot-production.up.railway.app/tools/workshop_finder",
+  "headers": "{\n  \"Content-Type\": \"application/json\"\n}",
+  "payloadType": "json",
+  "payloadJSON": "{\"customer_age\": 25}",
+  "storeLocation": "context",
+  "contextKey": "workshop_response",
+  "authType": "none",
+  "async": false,
+  "timeout": 8000
+}
