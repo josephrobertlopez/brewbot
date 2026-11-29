@@ -1,5 +1,11 @@
 # BrewBot — Cognigy FDE Demo
 
+> **Status:** Finished demo, built June 2026.
+>
+> **Family:** Talks and demos
+>
+> **Start here:** [DEPLOY.md](DEPLOY.md)
+
 A production-grade conversational AI bot built on **Cognigy.AI** demonstrating enterprise patterns for a Field Demo Engineer interview (June 30, 2026).
 
 BrewBot is a customer service bot for *DrinkForge*, a fictional brewing equipment company. It handles order lookups, FAQ retrieval, multilingual interactions, guardrail enforcement, and a full xApp-native return (RMA) flow — all backed by a FastAPI MCP server deployed on Railway.
